@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ home.title }}</title>
+    <meta name="description" content="{{ home.description }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="stylesheet" href="/src/style.css">
+</head>
+<body class="bg-bg-primary text-text-primary font-sans antialiased overflow-x-hidden selection:bg-accent selection:text-text-dark">
+    
+    <div id="global-header-placeholder"></div>
+
+    <div class="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#662D91] rounded-[100%] blur-[180px] opacity-20 pointer-events-none -z-10"></div>
+
+    <main class="w-full flex flex-col items-center pt-32 pb-20">
+        
+        <section class="w-[95%] max-w-[1200px] min-h-[70vh] flex flex-col items-center justify-center text-center px-4 relative z-10">
+            <span class="px-4 py-1.5 rounded-full border border-border-secondary bg-bg-tertiary/50 text-xs font-bold uppercase tracking-widest text-text-muted mb-8 backdrop-blur-sm">
+                {{ home.badge_text }}
+            </span>
+            
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight max-w-4xl">
+                {{ home.hero_title_1 }} <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent to-[#662D91]">{{ home.hero_title_highlight }}</span> {{ home.hero_title_2 }}
+            </h1>
+            
+            <p class="text-lg md:text-xl text-text-secondary mb-10 max-w-2xl leading-relaxed">
+                {{ home.hero_subtitle }}
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4">
+                <a href="/app" class="bg-text-primary text-text-dark px-8 py-4 rounded-full font-bold text-lg hover:bg-accent transition-all duration-300 shadow-[0_0_30px_rgba(var(--accent-rgb),0.3)] hover:scale-105 active:scale-95">
+                    {{ home.cta_button }}
+                </a>
+                <a href="#features" class="bg-bg-tertiary border border-border-secondary text-text-primary px-8 py-4 rounded-full font-bold text-lg hover:bg-bg-elevated transition-all duration-300">
+                    {{ home.secondary_button }}
+                </a>
+            </div>
+        </section>
+
+        <section id="features" class="w-[95%] max-w-[1200px] py-24 z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">{{ home.features_title }}</h2>
+                <p class="text-text-secondary text-lg max-w-2xl mx-auto">{{ home.features_subtitle }}</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-bg-elevated/50 backdrop-blur-md border border-border-secondary p-8 rounded-2xl hover:border-accent/50 transition-colors group">
+                    <div class="w-12 h-12 rounded-full bg-bg-tertiary flex items-center justify-center mb-6 text-text-primary group-hover:text-accent group-hover:bg-accent/10 transition-colors">
+                        <svg class="w-6 h-6 fill-current"><use href="/svgs/icons.svg#search"></use></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">{{ home.feat_1_title }}</h3>
+                    <p class="text-text-secondary leading-relaxed">{{ home.feat_1_desc }}</p>
+                </div>
+
+                <div class="bg-bg-elevated/50 backdrop-blur-md border border-border-secondary p-8 rounded-2xl hover:border-accent/50 transition-colors group">
+                    <div class="w-12 h-12 rounded-full bg-bg-tertiary flex items-center justify-center mb-6 text-text-primary group-hover:text-accent group-hover:bg-accent/10 transition-colors">
+                        <svg class="w-6 h-6 fill-none stroke-current stroke-2"><use href="/svgs/icons.svg#tags"></use></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">{{ home.feat_2_title }}</h3>
+                    <p class="text-text-secondary leading-relaxed">{{ home.feat_2_desc }}</p>
+                </div>
+
+                <div class="bg-bg-elevated/50 backdrop-blur-md border border-border-secondary p-8 rounded-2xl hover:border-accent/50 transition-colors group">
+                    <div class="w-12 h-12 rounded-full bg-bg-tertiary flex items-center justify-center mb-6 text-text-primary group-hover:text-accent group-hover:bg-accent/10 transition-colors">
+                        <svg class="w-6 h-6 fill-current"><use href="/svgs/icons.svg#download"></use></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">{{ home.feat_3_title }}</h3>
+                    <p class="text-text-secondary leading-relaxed">{{ home.feat_3_desc }}</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="w-full bg-bg-elevated/30 border-y border-border-secondary py-24 relative overflow-hidden">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-accent rounded-[100%] blur-[200px] opacity-10 pointer-events-none -z-10"></div>
+            
+            <div class="w-[95%] max-w-[800px] mx-auto text-center">
+                <h2 class="text-3xl md:text-5xl font-bold mb-8">{{ home.bottom_cta_title }}</h2>
+                <a href="/app" class="inline-block bg-accent text-text-dark px-10 py-4 rounded-full font-bold text-lg hover:opacity-90 transition-opacity shadow-xl hover:scale-105 active:scale-95 duration-300">
+                    {{ home.bottom_cta_button }}
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="global-footer-placeholder"></div>
+
+    <script type="module" src="/src/site/main.js"></script>
+</body>
+</html>

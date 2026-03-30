@@ -1,0 +1,49 @@
+<footer class="w-full bg-bg-primary pt-20 pb-10 px-6 border-t border-border-divider">
+    <div class="max-w-[1200px] mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
+            
+            <div class="md:col-span-5">
+                <img src="/snippets.svg" alt="Snippets Logo" class="h-10 w-auto mb-6 opacity-90">
+                <p class="text-text-secondary text-lg leading-relaxed max-w-sm">
+                    {{ footer.brand_desc }}
+                </p>
+            </div>
+
+            <div class="md:col-span-2 col-span-1">
+                <h4 class="text-accent font-bold mb-6 text-xs uppercase tracking-[0.2em]">{{ footer.product_title }}</h4>
+                <ul class="flex flex-col gap-4 text-sm text-text-muted">
+                    <li><a href="/app" class="hover:text-text-primary transition-colors">Snippets App</a></li>
+                    <li><a href="#features" class="hover:text-text-primary transition-colors">{{ nav.features }}</a></li>
+                    <li><a href="#guide" class="hover:text-text-primary transition-colors">{{ sidebar_info }}</a></li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-2 col-span-1">
+                <h4 class="text-accent font-bold mb-6 text-xs uppercase tracking-[0.2em]">{{ footer.legal_title }}</h4>
+                <ul class="flex flex-col gap-4 text-sm text-text-muted">
+                    <li><a href="/privacy" class="hover:text-text-primary transition-colors">{{ footer.privacy }}</a></li>
+                    <li><a href="/terms" class="hover:text-text-primary transition-colors">{{ footer.terms }}</a></li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-3">
+                <h4 class="text-accent font-bold mb-6 text-xs uppercase tracking-[0.2em]">{{ footer.connect_title }}</h4>
+                <div class="flex gap-4">
+                    <a href="https://github.com/jefferson-elias" class="w-10 h-10 rounded-full bg-bg-tertiary flex items-center justify-center hover:bg-accent hover:text-text-dark transition-all">
+                        <svg class="w-5 h-5 fill-current"><use href="/icons.svg#github"></use></svg>
+                    </a>
+                    </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5 gap-4">
+            <span class="text-xs text-text-muted">
+                &copy; 2026 Space Tools Dev. {{ footer.all_rights_reserved }}
+            </span>
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                <span class="text-[10px] uppercase tracking-widest text-text-muted">All systems operational</span>
+            </div>
+        </div>
+    </div>
+</footer>

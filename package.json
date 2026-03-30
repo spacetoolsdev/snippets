@@ -1,0 +1,20 @@
+{
+  "name": "snippets",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "build:pages": "node src/scripts/build-pages.js"
+  },
+  "devDependencies": {
+    "vite": "^8.0.1"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.2.2",
+    "highlight.js": "^11.11.1",
+    "tailwindcss": "^4.2.2"
+  }
+}
