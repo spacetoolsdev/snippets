@@ -1,24 +1,52 @@
-<header class="fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-[1200px] z-[1000]">
-    <nav class="bg-bg-primary/60 backdrop-blur-md border border-white/10 rounded-full px-6 py-3 flex items-center justify-between shadow-2xl">
-        
-        <a href="/" class="flex items-center gap-2 group transition-transform hover:scale-105">
-            <img src="/favicon.svg" alt="Logo" class="h-8 w-auto">
-            <span class="text-text-primary font-bold text-xl tracking-tight uppercase">{{ app_title }}</span>
+<header class="fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-[1270px] z-[1000]">
+    <nav
+        class="bg-bg-primary/60 backdrop-blur-md border border-white/10 rounded-full pl-4 pr-2.5 py-2.5 flex items-center justify-between shadow-2xl">
+
+        <a href="/" class="flex items-center gap-2">
+            <img src="/snippets.svg" alt="Logo" class="h-8 w-auto">
         </a>
 
         <div class="hidden md:flex items-center gap-8">
-            <a href="#features" class="text-sm text-text-secondary hover:text-accent transition-colors">{{ nav.features }}</a>
+            <a href="#features" class="text-sm text-text-secondary hover:text-accent transition-colors">{{ nav.features
+                }}</a>
             <a href="#about" class="text-sm text-text-secondary hover:text-accent transition-colors">{{ nav.about }}</a>
-            <a href="#pricing" class="text-sm text-text-secondary hover:text-accent transition-colors">{{ nav.pricing }}</a>
+            <a href="#pricing" class="text-sm text-text-secondary hover:text-accent transition-colors">{{ nav.pricing
+                }}</a>
         </div>
 
         <div class="flex items-center gap-4">
-            <div class="flex items-center gap-2 bg-bg-tertiary/40 rounded-full p-1 border border-white/5">
-                <a href="/" class="px-3 py-1 rounded-full text-[10px] font-bold uppercase transition-all {{ lang == 'en' ? 'bg-accent text-text-dark' : 'text-text-muted hover:text-text-primary' }}">EN</a>
-                <a href="/pt/" class="px-3 py-1 rounded-full text-[10px] font-bold uppercase transition-all {{ lang == 'pt' ? 'bg-accent text-text-dark' : 'text-text-muted hover:text-text-primary' }}">PT</a>
-            </div>
+            <div class="relative" id="languageSwitcher">
+                <button id="langToggleBtn"
+                    class="flex items-center gap-2 px-3 py-2 rounded-full bg-bg-tertiary/40 transition-all duration-300 cursor-pointer">
+                    <svg class="w-5 h-5 fill-current text-text-muted">
+                        <use href="/icons.svg#language"></use>
+                    </svg>
+                    <span class="text-[10px] font-bold uppercase">{{ lang }}</span>
+                    <svg id="langChevron"
+                        class="w-5 h-5 fill-current text-text-muted transition-transform duration-300">
+                        <use href="/icons.svg#expand_more"></use>
+                    </svg>
+                </button>
 
-            <a href="/app" class="bg-text-primary text-text-dark px-5 py-2 rounded-full text-sm font-bold hover:bg-accent transition-all shadow-lg active:scale-95">
+                <div id="langPopover"
+                    class="absolute top-full right-0 mt-3 w-36 bg-bg-elevated/90 backdrop-blur-xl border border-white/10 rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.5)] opacity-0 translate-y-2 pointer-events-none transition-all duration-300 flex flex-col p-1.5 z-50">
+                    <a href="/"
+                        class="flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-bold transition-all duration-300 {{ lang == 'en' ? 'bg-accent/10 text-accent' : 'text-text-secondary hover:bg-bg-tertiary hover:text-text-primary' }}">
+                        English
+                        <span
+                            class="{{ lang == 'en' ? 'block' : 'hidden' }} w-1.5 h-1.5 rounded-full bg-accent shadow-[0_0_8px_rgba(var(--accent-rgb),0.8)]"></span>
+                    </a>
+                    <a href="/pt/"
+                        class="flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-bold transition-all duration-300 {{ lang == 'pt' ? 'bg-accent/10 text-accent' : 'text-text-secondary hover:bg-bg-tertiary hover:text-text-primary' }}">
+                        Português
+                        <span
+                            class="{{ lang == 'pt' ? 'block' : 'hidden' }} w-1.5 h-1.5 rounded-full bg-accent shadow-[0_0_8px_rgba(var(--accent-rgb),0.8)]"></span>
+                    </a>
+                </div>
+                </div>
+
+            <a href="/app/"
+                class="bg-text-primary text-text-dark px-5 py-2 rounded-full text-sm font-bold hover:bg-accent transition-all shadow-lg active:scale-95">
                 {{ nav.go_to_app }}
             </a>
         </div>

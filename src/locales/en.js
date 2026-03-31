@@ -144,7 +144,16 @@ export default {
         feat_3_title: 'Local First',
         feat_3_desc: 'Your code stays with you. Export and import your entire library with a single click.',
         bottom_cta_title: 'Ready to optimize your coding workflow?',
-        bottom_cta_button: 'Open Snippets App'
+        bottom_cta_button: 'Open Snippets App',
+
+        workflow_title: 'A seamless coding experience',
+        workflow_desc: 'Stop wasting time searching through old projects. Snippets integrates into your workflow with tools built for speed.',
+        work_1_title: 'Syntax Highlighting',
+        work_1_desc: 'Automatic formatting and color-coding for an aesthetic reading experience.',
+        work_2_title: 'Distraction Free',
+        work_2_desc: 'A minimalist interface that gets out of your way so you can focus on the logic.',
+        work_3_title: 'Zero Latency',
+        work_3_desc: 'No loading spinners. Everything runs instantly in your browser.',
     },
 
     footer: {

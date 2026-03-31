@@ -144,7 +144,16 @@ export default {
         feat_3_title: 'Foco no Local',
         feat_3_desc: 'Seu código fica com você. Exporte e importe sua biblioteca inteira com um único clique.',
         bottom_cta_title: 'Pronto para otimizar seu fluxo de trabalho?',
-        bottom_cta_button: 'Abrir o Snippets'
+        bottom_cta_button: 'Abrir o Snippets',
+
+        workflow_title: 'Uma experiência de código fluida',
+        workflow_desc: 'Pare de perder tempo procurando em projetos antigos. O Snippets se integra ao seu fluxo de trabalho com ferramentas criadas para velocidade.',
+        work_1_title: 'Destaque de Sintaxe',
+        work_1_desc: 'Formatação automática e cores organizadas para uma leitura estética do código.',
+        work_2_title: 'Livre de Distrações',
+        work_2_desc: 'Uma interface minimalista que não atrapalha, para você focar apenas na lógica.',
+        work_3_title: 'Latência Zero',
+        work_3_desc: 'Sem telas de carregamento. Tudo roda instantaneamente no seu navegador.',
     },
 
     footer: {
