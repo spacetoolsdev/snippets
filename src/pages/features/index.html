@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ features_page.title }}</title>
+    <meta name="description" content="{{ features_page.description }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="stylesheet" href="/src/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+
+<body class="bg-bg-primary text-text-primary font-sans antialiased overflow-x-hidden selection:bg-accent selection:text-text-dark">
+
+    <div id="global-header-placeholder"></div>
+
+    <div class="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#662D91] rounded-[100%] blur-[180px] opacity-20 pointer-events-none -z-10"></div>
+
+    <main class="w-full flex flex-col items-center pt-40 md:pt-52">
+
+        <section class="w-[90%] max-w-[1200px] flex flex-col items-center text-center px-4 relative z-10 mb-20 md:mb-32">
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight max-w-4xl">
+                {{ features_page.hero_title }}
+            </h1>
+            <p class="text-lg md:text-xl text-text-secondary max-w-2xl leading-relaxed">
+                {{ features_page.hero_subtitle }}
+            </p>
+        </section>
+
+        <section class="w-[90%] max-w-[1200px] relative z-10 mx-auto pb-20 md:pb-40">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <div class="bg-bg-elevated/30 backdrop-blur-md border border-border-secondary p-8 rounded-2xl flex flex-col gap-6 hover:border-accent/50 transition-colors duration-300">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-bg-tertiary flex shrink-0 items-center justify-center text-accent">
+                            <svg class="w-6 h-6 fill-current"><use href="/icons.svg#edit_note"></use></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold">{{ features_page.feat_1_title }}</h3>
+                    </div>
+                    <ul class="flex flex-col gap-4">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-accent mt-0.5 fill-current shrink-0"><use href="/icons.svg#check"></use></svg>
+                            <p class="text-text-secondary leading-relaxed">
+                                <strong class="text-text-primary">{{ features_page.feat_1_sub_1_title }}:</strong> {{ features_page.feat_1_sub_1_desc }}
+                            </p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-accent mt-0.5 fill-current shrink-0"><use href="/icons.svg#check"></use></svg>
+                            <p class="text-text-secondary leading-relaxed">
+                                <strong class="text-text-primary">{{ features_page.feat_1_sub_2_title }}:</strong> {{ features_page.feat_1_sub_2_desc }}
+                            </p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-accent mt-0.5 fill-current shrink-0"><use href="/icons.svg#check"></use></svg>
+                            <p class="text-text-secondary leading-relaxed">
+                                <strong class="text-text-primary">{{ features_page.feat_1_sub_3_title }}:</strong> {{ features_page.feat_1_sub_3_desc }}
+                            </p>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-bg-elevated/30 backdrop-blur-md border border-border-secondary p-8 rounded-2xl flex flex-col gap-6 hover:border-accent/50 transition-colors duration-300">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-bg-tertiary flex shrink-0 items-center justify-center text-accent">
+                            <svg class="w-6 h-6 fill-current"><use href="/icons.svg#tag"></use></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold">{{ features_page.feat_2_title }}</h3>
+                    </div>
+                    <ul class="flex flex-col gap-4">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-accent mt-0.5 fill-current shrink-0"><use href="/icons.svg#check"></use></svg>
+                            <p class="text-text-secondary leading-relaxed">
+                                <strong class="text-text-primary">{{ features_page.feat_2_sub_1_title }}:</strong> {{ features_page.feat_2_sub_1_desc }}
+                            </p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-accent mt-0.5 fill-current shrink-0"><use href="/icons.svg#check"></use></svg>
+                            <p class="text-text-secondary leading-relaxed">
+                                <strong class="text-text-primary">{{ features_page.feat_2_sub_2_title }}:</strong> {{ features_page.feat_2_sub_2_desc }}
+                            </p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-accent mt-0.5 fill-current shrink-0"><use href="/icons.svg#check"></use></svg>
+                            <p class="text-text-secondary leading-relaxed">
+                                <strong class="text-text-primary">{{ features_page.feat_2_sub_3_title }}:</strong> {{ features_page.feat_2_sub_3_desc }}
+                            </p>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-bg-elevated/30 backdrop-blur-md border border-border-secondary p-8 rounded-2xl flex flex-col gap-6 hover:border-accent/50 transition-colors duration-300">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-bg-tertiary flex shrink-0 items-center justify-center text-accent">
+                            <svg class="w-6 h-6 fill-current"><use href="/icons.svg#search"></use></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold">{{ features_page.feat_3_title }}</h3>
+                    </div>
+                    <ul class="flex flex-col gap-4">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-accent mt-0.5 fill-current shrink-0"><use href="/icons.svg#check"></use></svg>
+                            <p class="text-text-secondary leading-relaxed">
+                                <strong class="text-text-primary">{{ features_page.feat_3_sub_1_title }}:</strong> {{ features_page.feat_3_sub_1_desc }}
+                            </p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-accent mt-0.5 fill-current shrink-0"><use href="/icons.svg#check"></use></svg>
+                            <p class="text-text-secondary leading-relaxed">
+                                <strong class="text-text-primary">{{ features_page.feat_3_sub_2_title }}:</strong> {{ features_page.feat_3_sub_2_desc }}
+                            </p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-accent mt-0.5 fill-current shrink-0"><use href="/icons.svg#check"></use></svg>
+                            <p class="text-text-secondary leading-relaxed">
+                                <strong class="text-text-primary">{{ features_page.feat_3_sub_3_title }}:</strong> {{ features_page.feat_3_sub_3_desc }}
+                            </p>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-bg-elevated/30 backdrop-blur-md border border-border-secondary p-8 rounded-2xl flex flex-col gap-6 hover:border-accent/50 transition-colors duration-300">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-bg-tertiary flex shrink-0 items-center justify-center text-accent">
+                            <svg class="w-6 h-6 fill-current"><use href="/icons.svg#code_xml"></use></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold">{{ features_page.feat_4_title }}</h3>
+                    </div>
+                    <ul class="flex flex-col gap-4">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-accent mt-0.5 fill-current shrink-0"><use href="/icons.svg#check"></use></svg>
+                            <p class="text-text-secondary leading-relaxed">
+                                <strong class="text-text-primary">{{ features_page.feat_4_sub_1_title }}:</strong> {{ features_page.feat_4_sub_1_desc }}
+                            </p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-accent mt-0.5 fill-current shrink-0"><use href="/icons.svg#check"></use></svg>
+                            <p class="text-text-secondary leading-relaxed">
+                                <strong class="text-text-primary">{{ features_page.feat_4_sub_2_title }}:</strong> {{ features_page.feat_4_sub_2_desc }}
+                            </p>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-bg-elevated/30 backdrop-blur-md border border-border-secondary p-8 rounded-2xl flex flex-col gap-6 hover:border-accent/50 transition-colors duration-300 lg:col-span-2">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="flex flex-col gap-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-bg-tertiary flex shrink-0 items-center justify-center text-accent">
+                                    <svg class="w-6 h-6 fill-current"><use href="/icons.svg#analytics"></use></svg>
+                                </div>
+                                <h3 class="text-xl font-bold">{{ features_page.feat_5_title }}</h3>
+                            </div>
+                            <ul class="flex flex-col gap-4">
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-accent mt-0.5 fill-current shrink-0"><use href="/icons.svg#check"></use></svg>
+                                    <p class="text-text-secondary leading-relaxed">
+                                        <strong class="text-text-primary">{{ features_page.feat_5_sub_1_title }}:</strong> {{ features_page.feat_5_sub_1_desc }}
+                                    </p>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-accent mt-0.5 fill-current shrink-0"><use href="/icons.svg#check"></use></svg>
+                                    <p class="text-text-secondary leading-relaxed">
+                                        <strong class="text-text-primary">{{ features_page.feat_5_sub_2_title }}:</strong> {{ features_page.feat_5_sub_2_desc }}
+                                    </p>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="flex flex-col gap-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-bg-tertiary flex shrink-0 items-center justify-center text-accent">
+                                    <svg class="w-6 h-6 fill-current"><use href="/icons.svg#file_save"></use></svg>
+                                </div>
+                                <h3 class="text-xl font-bold">{{ features_page.feat_6_title }}</h3>
+                            </div>
+                            <ul class="flex flex-col gap-4">
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-accent mt-0.5 fill-current shrink-0"><use href="/icons.svg#check"></use></svg>
+                                    <p class="text-text-secondary leading-relaxed">
+                                        <strong class="text-text-primary">{{ features_page.feat_6_sub_1_title }}:</strong> {{ features_page.feat_6_sub_1_desc }}
+                                    </p>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-accent mt-0.5 fill-current shrink-0"><use href="/icons.svg#check"></use></svg>
+                                    <p class="text-text-secondary leading-relaxed">
+                                        <strong class="text-text-primary">{{ features_page.feat_6_sub_2_title }}:</strong> {{ features_page.feat_6_sub_2_desc }}
+                                    </p>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="flex flex-col gap-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-bg-tertiary flex shrink-0 items-center justify-center text-accent">
+                                    <svg class="w-6 h-6 fill-current"><use href="/icons.svg#language"></use></svg>
+                                </div>
+                                <h3 class="text-xl font-bold">{{ features_page.feat_7_title }}</h3>
+                            </div>
+                            <ul class="flex flex-col gap-4">
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-accent mt-0.5 fill-current shrink-0"><use href="/icons.svg#check"></use></svg>
+                                    <p class="text-text-secondary leading-relaxed">
+                                        <strong class="text-text-primary">{{ features_page.feat_7_sub_1_title }}:</strong> {{ features_page.feat_7_sub_1_desc }}
+                                    </p>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-accent mt-0.5 fill-current shrink-0"><use href="/icons.svg#check"></use></svg>
+                                    <p class="text-text-secondary leading-relaxed">
+                                        <strong class="text-text-primary">{{ features_page.feat_7_sub_2_title }}:</strong> {{ features_page.feat_7_sub_2_desc }}
+                                    </p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <div id="global-footer-placeholder"></div>
+
+    <script type="module" src="/src/site/main.js"></script>
+</body>
+</html>

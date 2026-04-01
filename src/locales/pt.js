@@ -111,18 +111,51 @@ export default {
     import_error_title: "Erro na Importação",
     import_error_process: "Erro ao processar o arquivo.",
 
-    // Chaves do site
+    // Chaves do site -----------------
     lang: 'pt',
 
+    // Rotas (pastas)
     routes: {
-        home: 'home'
+        features: 'funcionalidades',
+        about: 'informacoes',
+        insights: 'insights',
+        privacy: 'privacidade',
+        terms: 'termos',
+    },
+
+    links: {
+        home: '/pt/',
+        features: '/pt/funcionalidades/',
+        about: '/pt/informacoes/',
+        insights: '/pt/insights/',
+        privacy: '/pt/privacidade/',
+        terms: '/pt/termos/'
     },
     
+    // Header
     nav: {
+        home: 'Início',
         features: 'Funcionalidades',
-        about: 'Sobre',
-        pricing: 'Preços',
+        about: 'Informações',
+        insights: 'Insights',
         go_to_app: 'Abrir App'
+    },
+
+    // Footer
+    footer: {
+        brand_desc: 'Eliminando a repetição para que você foque no que realmente importa.',
+        product_title: 'Produto',
+        legal_title: 'Legal',
+        connect_title: 'Conectar',
+
+        home: 'Início',
+        features: 'Funcionalidades',
+        about: 'Informações',
+        insights: 'Insights',
+        privacy: 'Política de Privacidade',
+        terms: 'Termos de Uso',
+
+        all_rights_reserved: 'Todos os direitos reservados.'
     },
 
     // Página Inicial
@@ -130,7 +163,7 @@ export default {
         title: 'Snippets - Organize seu código sem esforço',
         description: 'A ferramenta definitiva para desenvolvedores gerenciarem snippets de código com elegância.',
 
-    // Sessão Hero
+        // Sessão Hero
         badge_text: 'Snippets v1.0 já está no ar',
         hero_title_1: 'Capture.',
         hero_title_highlight: 'Organize.',
@@ -139,7 +172,7 @@ export default {
         cta_button: 'Começar Agora',
         secondary_button: 'Ver Funcionalidades',
 
-    // Sessão Features 
+        // Sessão Features 
         features_title: 'Projetado para o fluxo perfeito',
         features_subtitle: 'Tudo o que você precisa para manter seus textos e anotações essenciais acessíveis.',
         feat_1_title: 'Organização Inteligente',
@@ -156,7 +189,7 @@ export default {
         feat_6_desc: 'Interface responsiva, tooltips dinâmicos e suporte nativo a múltiplos idiomas, projetada para não atrapalhar seu fluxo de trabalho.',
         all_features_link: 'Ver todas as funcionalidades',
 
-    // Sessão Workflow
+        // Sessão Workflow
         workflow_title: 'O fim da digitação repetitiva',
         workflow_desc: 'Pare de reescrever as mesmas mensagens e trechos de código todos os dias. O Snippets funciona como uma extensão da sua memória, guardando seus textos mais usados para acesso instantâneo.',
         work_1_title: 'Blocos Reutilizáveis',
@@ -166,7 +199,7 @@ export default {
         work_3_title: 'Carga Cognitiva Reduzida',
         work_3_desc: 'Deixe de gastar energia lembrando formatos ou mensagens longas. A ferramenta memoriza os detalhes para você focar no resultado.',
 
-    // Sessão AI
+        // Sessão AI
         ai_title: 'O seu cofre de Prompts para IA',
         ai_desc: 'Trabalhar com Inteligência Artificial exige prompts longos e perfeitamente calibrados. O Snippets é o lugar ideal para guardar esses comandos complexos e encontrá-los em um segundo.',
         ai_feat_1_title: 'Rótulos Simples para Textos Complexos',
@@ -176,18 +209,156 @@ export default {
         ai_mockup_title: 'Post Instagram Maria...',
         ai_mockup_prompt: 'Atue como um copywriter especialista em marketing digital e persuasão. Escreva uma legenda para o Instagram focada em conversão para a nova coleção de verão da loja. O tom de voz deve ser amigável, gerar escassez e focar no desejo do cliente final. Estruture em parágrafos curtos...',
 
-    // Sessão CTA
+        // Sessão CTA
         bottom_cta_title: 'Pronto para otimizar seu <br>fluxo de trabalho?',
         bottom_cta_button: 'Abrir o Snippets',
     },
 
-    footer: {
-        brand_desc: 'Eliminando a repetição para que você foque no que realmente importa.',
-        product_title: 'Produto',
-        legal_title: 'Legal',
-        connect_title: 'Conectar',
-        privacy: 'Política de Privacidade',
-        terms: 'Termos de Uso',
-        all_rights_reserved: 'Todos os direitos reservados.'
-    }
+    // Página Features
+    features_page: {
+        title: 'Funcionalidades - Snippets',
+        description: 'Conheça todas as ferramentas que fazem do Snippets o melhor cofre para os seus textos e códigos.',
+        hero_title: 'Tudo o que você precisa em um só lugar.',
+        hero_subtitle: 'Uma ferramenta construída com foco absoluto em performance, organização e privacidade para otimizar o seu fluxo de trabalho diário.',
+
+        feat_1_title: 'Gestão de Notas e Snippets',
+        feat_1_sub_1_title: 'Cadastro e Edição Completa',
+        feat_1_sub_1_desc: 'Permite criar e editar itens com título, texto principal, observações e a opção de definir se o conteúdo é código ou texto livre.',
+        feat_1_sub_2_title: 'Sistema de Favoritos',
+        feat_1_sub_2_desc: 'Marque itens cruciais para acesso rápido. O painel rastreia o total de favoritos no seu dashboard.',
+        feat_1_sub_3_title: 'Exclusão Flexível',
+        feat_1_sub_3_desc: 'Remova itens individualmente ou realize uma limpeza total e segura da base de dados.',
+
+        feat_2_title: 'Organização Inteligente',
+        feat_2_sub_1_title: 'Categorização por Tags',
+        feat_2_sub_1_desc: 'Organize cada entrada da sua biblioteca através de etiquetas personalizadas.',
+        feat_2_sub_2_title: 'Autocomplete',
+        feat_2_sub_2_desc: 'Ao digitar, o sistema sugere tags já existentes para evitar duplicidade e manter a coesão.',
+        feat_2_sub_3_title: 'Navegação Dinâmica',
+        feat_2_sub_3_desc: 'As tags são clicáveis em qualquer lugar, filtrando instantaneamente todos os itens relacionados a elas.',
+
+        feat_3_title: 'Busca e Navegação',
+        feat_3_sub_1_title: 'Pesquisa Multinível',
+        feat_3_sub_1_desc: 'Filtro textual poderoso que busca no conteúdo principal ou especificamente nas suas observações.',
+        feat_3_sub_2_title: 'Filtros Rápidos',
+        feat_3_sub_2_desc: 'Atalhos dedicados na interface para visualizar todos os itens ou apenas os seus favoritos.',
+        feat_3_sub_3_title: 'Paginação Inteligente',
+        feat_3_sub_3_desc: 'Distribuição dos itens em páginas, mantendo a performance alta mesmo com centenas de registros.',
+
+        feat_4_title: 'Foco e Produtividade',
+        feat_4_sub_1_title: 'Destaque de Sintaxe',
+        feat_4_sub_1_desc: 'Integração com Highlight.js para exibir códigos de forma nativa, profissional e legível.',
+        feat_4_sub_2_title: 'Contagem de Cópias',
+        feat_4_sub_2_desc: 'O sistema monitora o uso, ajudando você a identificar quais são os seus conteúdos mais vitais no dia a dia.',
+
+        feat_5_title: 'Análise e Dados',
+        feat_5_sub_1_title: 'Estatísticas de Uso',
+        feat_5_sub_1_desc: 'Painel visual com o total de itens, favoritos, as top 5 tags e os itens mais copiados.',
+        feat_5_sub_2_title: 'Uso de Memória',
+        feat_5_sub_2_desc: 'Monitoramento em tempo real de quantos KB os seus dados estão ocupando localmente.',
+
+        feat_6_title: 'Segurança e Backup',
+        feat_6_sub_1_title: 'Exportar/Importar',
+        feat_6_sub_1_desc: 'Baixe toda a sua biblioteca em um arquivo JSON criptografado e restaure onde quiser.',
+        feat_6_sub_2_title: 'Offline First',
+        feat_6_sub_2_desc: 'Dados salvos no seu localStorage. Privacidade total sem necessidade de banco de dados externo.',
+
+        feat_7_title: 'Experiência Premium',
+        feat_7_sub_1_title: 'Design Minimalista',
+        feat_7_sub_1_desc: 'Interface limpa, com transições suaves e preloader integrado para garantir leveza.',
+        feat_7_sub_2_title: 'Interface Responsiva',
+        feat_7_sub_2_desc: 'Suporte multilíngue, tooltips dinâmicas e menu lateral retrátil adaptável para mobile.'
+    },
+
+    about_page: {
+        title: 'Sobre o Snippets',
+        hero_title: 'Onde a repetição termina e a eficiência começa.',
+        hero_subtitle: 'No dia a dia do desenvolvimento e da criação digital, o tempo é o recurso mais escasso. Frequentemente, o desperdiçamos, reescrevendo ou relembrando configurações.',
+        
+        intro_highlight: 'O Snippets nasceu para ser o seu cérebro digital. Uma ferramenta independente, leve e extremamente veloz, projetada para quem não quer perder tempo com o que já foi resolvido.',
+        
+        why_title: 'Por que o Snippets?',
+        why_desc: 'A ideia é simples: menos esforço, mais organização. O Snippets não é apenas um lugar para guardar textos; é um ecossistema pessoal de produtividade focado em três pilares:',
+        
+        p1_title: 'Zero Repetição',
+        p1_desc: 'Se você precisou escrever algo mais de duas vezes, isso merece estar aqui. Salve códigos, notas e configurações complexas para acessá-las em segundos. O sistema de Contagem de Cópias mostra o que é realmente essencial no seu fluxo de trabalho.',
+        
+        p2_title: 'Organização Visual e Inteligente',
+        p2_desc: 'Encontrar a informação deve ser tão rápido quanto usá-la. Através de um sistema de tags dinâmicas e filtros por favoritos, você transforma uma montanha de dados em uma biblioteca técnica organizada e fácil de navegar.',
+        
+        p3_title: 'Privacidade e Velocidade Local',
+        p3_desc: 'Seus dados pertencem a você. O Snippets opera de forma totalmente offline, salvando tudo no armazenamento local do seu navegador. Sem contas, sem logins obrigatórios e sem latência. É abrir, copiar e colar.',
+        
+        audience_title: 'Para quem "faz a coisa acontecer"',
+        audience_desc: 'O Snippets foi desenvolvido com a mentalidade de quem aprende na prática e resolve problemas reais. Ele foi feito para o desenvolvedor que valoriza o código limpo, para o engenheiro digital que precisa de performance extrema e para qualquer profissional que entende que organização é a base de uma entrega de elite.',
+        audience_footer: 'O Snippets não é apenas uma ferramenta de salvamento; é o seu arsenal de soluções prontas para o combate diário.',
+    },
+
+    insights_page: {
+        title: 'Ideias de Uso | Snippets',
+        description: 'Descubra como o Snippets pode transformar a sua rotina e economizar horas do seu dia.',
+        hero_title: 'O limite é a sua criatividade.',
+        hero_subtitle: 'Explore formas inteligentes de usar o seu cofre e descubra como profissionais estão ganhando tempo e evitando o trabalho repetitivo.',
+
+        idea_1_tag: '#ia-prompts',
+        idea_1_title: 'Engenharia de Prompts',
+        idea_1_desc: 'Guarde seus prompts complexos do ChatGPT, Claude ou Midjourney. Etiquete com nomes simples como "Prompt de Tradução" para encontrar em segundos sem perder a estrutura original.',
+
+        idea_2_tag: '#marketing',
+        idea_2_title: 'Templates de Copy e Redes Sociais',
+        idea_2_desc: 'Mantenha estruturas validadas de e-mails de vendas, descrições de produtos, legendas para o Instagram e blocos de hashtags prontos para copiar e colar.',
+
+        idea_3_tag: '#desenvolvimento',
+        idea_3_title: 'Boilerplates e Funções Recorrentes',
+        idea_3_desc: 'Armazene aquelas funções JavaScript úteis, configurações do Tailwind ou resets de CSS que você sempre procura no Google a cada novo projeto.',
+
+        idea_4_tag: '#suporte',
+        idea_4_title: 'Respostas Rápidas para Clientes',
+        idea_4_desc: 'Crie uma base de conhecimento com respostas para as perguntas mais frequentes (FAQ), mensagens de boas-vindas e roteiros de atendimento ao cliente.',
+
+        idea_5_tag: '#infraestrutura',
+        idea_5_title: 'Comandos de Terminal e Git',
+        idea_5_desc: 'Nunca mais esqueça como fazer aquele rebase complexo no Git ou o comando exato para subir seus containers no Docker. Guarde tudo com a formatação de código.',
+
+        idea_6_tag: '#design',
+        idea_6_title: 'Paletas e Guias de Marca',
+        idea_6_desc: 'Salve os códigos HEX, RGB e a tipografia padrão dos seus clientes (ou da vmoode) para nunca mais ter que abrir arquivos pesados só para copiar uma cor.',
+
+        idea_7_tag: '#produtividade',
+        idea_7_title: 'Agendas de Reuniões mensais',
+        idea_7_desc: 'Mantenha templates estruturados para atas de reunião, roteiros de daily scrums ou formatos de relatórios semanais que você envia para a sua equipe.',
+
+        idea_8_tag: '#dados',
+        idea_8_title: 'Queries SQL Complexas',
+        idea_8_desc: 'Fez um cruzamento de dados difícil no banco? Guarde a query no Snippets e use as observações para explicar exatamente o que cada variável faz.',
+
+        idea_9_tag: '#seo',
+        idea_9_title: 'Meta Tags e Estruturas HTML',
+        idea_9_desc: 'Padronize as tags de SEO, Google Analytics e Open Graph que vão no <head> dos seus projetos para garantir que nenhum site suba sem otimização.',
+
+        idea_10_tag: '#regex',
+        idea_10_title: 'Expressões Regulares',
+        idea_10_desc: 'Salve aqueles padrões complexos para validação de e-mail, senhas ou extração de dados que você sempre precisa testar novamente.',
+
+        idea_11_tag: '#conteudo',
+        idea_11_title: 'Documentação e Artigos',
+        idea_11_desc: 'Mantenha templates de formatação Markdown para documentações de projetos (README.md) ou esqueletos de artigos para o seu blog.',
+
+        idea_12_tag: '#vendas',
+        idea_12_title: 'Cold E-mails B2B',
+        idea_12_desc: 'Padronize suas abordagens de vendas. Tenha modelos de e-mail de prospecção e follow-up prontos para personalização rápida.',
+
+        idea_13_tag: '#devops',
+        idea_13_title: 'Arquivos de Configuração',
+        idea_13_desc: 'Guarde modelos completos de arquivos .gitignore, configurações do Prettier, ESLint ou docker-compose para iniciar projetos na velocidade da luz.',
+
+        idea_14_tag: '#rh',
+        idea_14_title: 'Recrutamento e Feedback',
+        idea_14_desc: 'Salve roteiros de entrevistas técnicas, mensagens padronizadas para candidatos e estruturas de feedback 1:1 para a sua equipe.',
+
+        idea_15_tag: '#estudos',
+        idea_15_title: 'Cheat Sheets Pessoais',
+        idea_15_desc: 'Está aprendendo uma tecnologia nova? Crie seus próprios resumos com a sintaxe principal e exemplos práticos para consultar rapidamente.'
+    },
+
 };

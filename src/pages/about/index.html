@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ about_page.title }}</title>
+    <meta name="description" content="{{ about_page.hero_subtitle }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="stylesheet" href="/src/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+
+<body class="bg-bg-primary text-text-primary font-sans antialiased overflow-x-hidden selection:bg-accent selection:text-text-dark">
+
+    <div id="global-header-placeholder"></div>
+
+    <div class="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#662D91] rounded-[100%] blur-[180px] opacity-20 pointer-events-none -z-10"></div>
+
+    <main class="w-full flex flex-col items-center pt-40 md:pt-52">
+
+        <section class="w-[90%] max-w-[1200px] flex flex-col items-center text-center px-4 relative z-10 mb-20 md:mb-32">
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight max-w-4xl">
+                {{ about_page.hero_title }}
+            </h1>
+            <p class="text-lg md:text-xl text-text-secondary max-w-2xl leading-relaxed">
+                {{ about_page.hero_subtitle }}
+            </p>
+        </section>
+
+        <section class="w-[90%] max-w-[1200px] relative z-10 mx-auto pb-20 md:pb-40">
+            <div class="relative">
+                <span class="absolute -top-10 -left-6 text-6xl text-bg-tertiary font-serif pointer-events-none">"</span>
+                <p class="text-2xl md:text-3xl text-text-primary leading-relaxed font-light text-center relative z-10">
+                    {{ about_page.intro_highlight }}
+                </p>
+                <span class="absolute -bottom-16 -right-6 text-6xl text-bg-tertiary font-serif pointer-events-none rotate-180">"</span>
+            </div>
+        </section>
+
+        <section class="w-[90%] max-w-[1200px] mx-auto py-24 border-t border-border-secondary/50 relative z-10">
+            <div class="mb-20 text-center md:text-left">
+                <h2 class="text-3xl md:text-5xl font-bold mb-6">{{ about_page.why_title }}</h2>
+                <p class="text-xl text-text-secondary leading-relaxed">{{ about_page.why_desc }}</p>
+            </div>
+
+            <div class="flex flex-col gap-16 md:gap-24">
+                <div class="flex flex-col md:flex-row gap-6 md:gap-12 items-start group">
+                    <div class="text-accent font-mono text-xl md:text-2xl font-bold pt-1 opacity-70 group-hover:opacity-100 transition-opacity">01.</div>
+                    <div>
+                        <h3 class="text-2xl md:text-3xl font-bold text-text-primary mb-4 transition-colors duration-300 group-hover:text-accent">{{ about_page.p1_title }}</h3>
+                        <p class="text-lg text-text-secondary leading-relaxed">{{ about_page.p1_desc }}</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-6 md:gap-12 items-start group">
+                    <div class="text-accent font-mono text-xl md:text-2xl font-bold pt-1 opacity-70 group-hover:opacity-100 transition-opacity">02.</div>
+                    <div>
+                        <h3 class="text-2xl md:text-3xl font-bold text-text-primary mb-4 transition-colors duration-300 group-hover:text-accent">{{ about_page.p2_title }}</h3>
+                        <p class="text-lg text-text-secondary leading-relaxed">{{ about_page.p2_desc }}</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-6 md:gap-12 items-start group">
+                    <div class="text-accent font-mono text-xl md:text-2xl font-bold pt-1 opacity-70 group-hover:opacity-100 transition-opacity">03.</div>
+                    <div>
+                        <h3 class="text-2xl md:text-3xl font-bold text-text-primary mb-4 transition-colors duration-300 group-hover:text-accent">{{ about_page.p3_title }}</h3>
+                        <p class="text-lg text-text-secondary leading-relaxed">{{ about_page.p3_desc }}</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="w-[90%] max-w-[1200px] mx-auto py-48 border-t border-border-secondary/50 relative z-10 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8">{{ about_page.audience_title }}</h2>
+            <p class="text-xl text-text-secondary leading-relaxed mb-12">
+                {{ about_page.audience_desc }}
+            </p>
+            <div class="inline-flex items-center justify-center">
+                <p class="text-lg font-bold text-accent tracking-wide">
+                    {{ about_page.audience_footer }}
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="global-footer-placeholder"></div>
+
+    <script type="module" src="/src/site/main.js"></script>
+</body>
+</html>

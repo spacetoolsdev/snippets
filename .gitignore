@@ -25,4 +25,9 @@ dist-ssr
 
 # Arquivos gerados pelo script de tradução (Landing Pages)
 /index.html
+/about/
+/features/
+/insights/
+/privacy/
+/terms/
 /pt/

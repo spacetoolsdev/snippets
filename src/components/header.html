@@ -7,12 +7,18 @@
         </a>
         <div class="flex items-center gap-8 ml-auto">
             <div class="hidden md:flex items-center gap-8">
-                <a href="#features" class="text-sm text-text-secondary hover:text-accent transition-colors">{{
+                <a href="{{
+                    links.home }}" class="text-sm text-text-secondary hover:text-accent transition-colors">{{
+                    nav.home }}</a>
+                <a href="{{
+                    links.features }}" class="text-sm text-text-secondary hover:text-accent transition-colors">{{
                     nav.features }}</a>
-                <a href="#about" class="text-sm text-text-secondary hover:text-accent transition-colors">{{ nav.about
+                <a href="{{
+                    links.about }}" class="text-sm text-text-secondary hover:text-accent transition-colors">{{ nav.about
                     }}</a>
-                <a href="#pricing" class="text-sm text-text-secondary hover:text-accent transition-colors">{{
-                    nav.pricing }}</a>
+                <a href="{{
+                    links.insights }}" class="text-sm text-text-secondary hover:text-accent transition-colors">{{ nav.insights
+                    }}</a>
             </div>
 
             <div class="flex items-center gap-4">
@@ -58,15 +64,18 @@
 
             <div id="mobileDropdown"
                 class="absolute top-full right-0 mt-4 w-56 bg-bg-elevated/95 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.5)] opacity-0 translate-y-2 pointer-events-none transition-all duration-300 flex flex-col p-2 z-50">
+                <a href="{{ liks.home }}"
+                    class="px-4 py-3 rounded-xl text-sm font-medium text-text-secondary hover:bg-bg-tertiary hover:text-accent transition-all">
+                    {{ nav.home }}</a>
                 <a href="#features"
                     class="px-4 py-3 rounded-xl text-sm font-medium text-text-secondary hover:bg-bg-tertiary hover:text-accent transition-all">{{
                     nav.features }}</a>
-                <a href="#about"
+                <a href="{{ links.about }}"
                     class="px-4 py-3 rounded-xl text-sm font-medium text-text-secondary hover:bg-bg-tertiary hover:text-accent transition-all">{{
                     nav.about }}</a>
-                <a href="#pricing"
+                <a href="{{ links.insights }}"
                     class="px-4 py-3 rounded-xl text-sm font-medium text-text-secondary hover:bg-bg-tertiary hover:text-accent transition-all">{{
-                    nav.pricing }}</a>
+                    nav.insights }}</a>
 
                 <div class="pt-2 mt-2 border-t border-white/5">
                     <a href="/app/"
