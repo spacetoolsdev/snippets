@@ -1,60 +1,126 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const header = document.querySelector('header nav');
+document.addEventListener('DOMContentLoaded', async () => {
+    // --- 1. CONFIGURAÇÃO DE IDIOMAS (REDIRECIONAMENTO) ---
+    const localeFiles = import.meta.glob('../locales/*.js');
+    const availableLocales = Object.keys(localeFiles).map(path => 
+        path.replace('../locales/', '').replace('.js', '')
+    );
+
+    const getTargetLang = () => {
+        const saved = localStorage.getItem('snippetsLang');
+        if (saved && availableLocales.includes(saved)) return saved;
+
+        const browserLang = navigator.language.split('-')[0];
+        if (availableLocales.includes(browserLang)) return browserLang;
+
+        return 'en';
+    };
+
+    const userLang = getTargetLang();
+    const currentPath = window.location.pathname;
+    const isRoot = currentPath === '/' || currentPath === '/index.html';
+
+    if (userLang !== 'en' && isRoot) {
+        window.location.href = `/${userLang}/`;
+        return;
+    } 
     
+    if (userLang === 'en' && currentPath.includes('/pt/')) {
+        window.location.href = '/';
+        return;
+    }
+
+    // --- 2. EFEITO DE SCROLL NO HEADER ---
+    const headerNav = document.querySelector('header nav');
     window.addEventListener('scroll', () => {
         if (window.scrollY > 50) {
-            header?.classList.add('shadow-accent/5', 'border-accent/20');
+            headerNav?.classList.add('shadow-accent/5', 'border-accent/20');
         } else {
-            header?.classList.remove('shadow-accent/10', 'border-accent/20');
+            headerNav?.classList.remove('shadow-accent/10', 'border-accent/20');
         }
     });
 
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: "0px 0px -50px 0px"
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.remove('opacity-0', 'translate-y-10');
-                entry.target.classList.add('opacity-100', 'translate-y-0');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, observerOptions);
-
-    const elementsToAnimate = document.querySelectorAll('h1, h2, h3, p, a.inline-block, .group');
-    
-    elementsToAnimate.forEach(el => {
-        el.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
-        observer.observe(el);
-    });
-});
-
-const langSwitcher = document.getElementById('languageSwitcher');
+    // --- 3. LÓGICA DE MENUS (IDIOMA E MOBILE) ---
+    const langSwitcher = document.getElementById('languageSwitcher');
     const langToggleBtn = document.getElementById('langToggleBtn');
     const langPopover = document.getElementById('langPopover');
     const langChevron = document.getElementById('langChevron');
 
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDropdown = document.getElementById('mobileDropdown');
+    const menuIcon = document.querySelector('#menuIcon use');
+
+    // Funções de Controle
+    function closeLangPopover() {
+        langPopover?.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+        langChevron?.classList.remove('rotate-180');
+    }
+
+    function closeMobileMenu() {
+        mobileDropdown?.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+        menuIcon?.setAttribute('href', '/icons.svg#menu');
+        mobileMenuBtn?.classList.remove('bg-bg-tertiary');
+    }
+
+    // Eventos do Seletor de Idiomas
     if (langToggleBtn && langPopover) {
         langToggleBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             const isOpen = !langPopover.classList.contains('opacity-0');
             
             if (isOpen) {
-                langPopover.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
-                langChevron.classList.remove('rotate-180');
+                closeLangPopover();
             } else {
+                closeMobileMenu(); // Fecha o mobile se abrir idioma
                 langPopover.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
-                langChevron.classList.add('rotate-180');
+                langChevron?.classList.add('rotate-180');
             }
         });
 
-        document.addEventListener('click', (e) => {
-            if (langSwitcher && !langSwitcher.contains(e.target)) {
-                langPopover.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
-                langChevron?.classList.remove('rotate-180');
-            }
+        langPopover.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                const href = link.getAttribute('href');
+                const selectedLang = href.includes('/pt/') ? 'pt' : 'en';
+                localStorage.setItem('snippetsLang', selectedLang);
+                closeLangPopover();
+            });
         });
     }
+
+    // Eventos do Menu Mobile
+    if (mobileMenuBtn && mobileDropdown) {
+        mobileMenuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = !mobileDropdown.classList.contains('opacity-0');
+            
+            if (isOpen) {
+                closeMobileMenu();
+            } else {
+                closeLangPopover(); // Fecha o idioma se abrir mobile
+                mobileDropdown.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+                menuIcon?.setAttribute('href', '/icons.svg#close');
+                mobileMenuBtn.classList.add('bg-bg-tertiary');
+            }
+        });
+
+        mobileDropdown.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => closeMobileMenu());
+        });
+    }
+
+    // Listener Global para fechar ao clicar fora
+    document.addEventListener('click', (e) => {
+        if (langSwitcher && !langSwitcher.contains(e.target)) {
+            closeLangPopover();
+        }
+        if (mobileMenu && !mobileMenu.contains(e.target)) {
+            closeMobileMenu();
+        }
+    });
+
+    // --- 4. ANO ATUAL NO FOOTER ---
+    const yearSpan = document.getElementById('current-year');
+    if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+    }
+});

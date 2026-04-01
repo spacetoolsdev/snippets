@@ -125,39 +125,64 @@ export default {
         go_to_app: 'Abrir App'
     },
 
+    // Página Inicial
     home: {
         title: 'Snippets - Organize seu código sem esforço',
         description: 'A ferramenta definitiva para desenvolvedores gerenciarem snippets de código com elegância.',
+
+    // Sessão Hero
         badge_text: 'Snippets v1.0 já está no ar',
         hero_title_1: 'Capture.',
         hero_title_highlight: 'Organize.',
         hero_title_2: 'Maximize.',
-        hero_subtitle: 'O gerenciador de código premium feito para desenvolvedores minimalistas. Salve sua lógica, encontre instantaneamente e programe mais rápido.',
+        hero_subtitle: 'O cofre inteligente para seus textos, prompts e informações recorrentes. Guarde o que importa, acesse instantaneamente e produza muito mais rápido.',
         cta_button: 'Começar Agora',
         secondary_button: 'Ver Funcionalidades',
-        features_title: 'Projetado para o fluxo perfeito',
-        features_subtitle: 'Tudo o que você precisa para manter sua base de código acessível a qualquer momento.',
-        feat_1_title: 'Busca Instantânea',
-        feat_1_desc: 'Encontre qualquer trecho de código em milissegundos. Busque por conteúdo, tags ou observações pessoais.',
-        feat_2_title: 'Tags Inteligentes',
-        feat_2_desc: 'Categorize seus snippets com um sistema de tags altamente eficiente e com preenchimento automático.',
-        feat_3_title: 'Foco no Local',
-        feat_3_desc: 'Seu código fica com você. Exporte e importe sua biblioteca inteira com um único clique.',
-        bottom_cta_title: 'Pronto para otimizar seu fluxo de trabalho?',
-        bottom_cta_button: 'Abrir o Snippets',
 
-        workflow_title: 'Uma experiência de código fluida',
-        workflow_desc: 'Pare de perder tempo procurando em projetos antigos. O Snippets se integra ao seu fluxo de trabalho com ferramentas criadas para velocidade.',
-        work_1_title: 'Destaque de Sintaxe',
-        work_1_desc: 'Formatação automática e cores organizadas para uma leitura estética do código.',
-        work_2_title: 'Livre de Distrações',
-        work_2_desc: 'Uma interface minimalista que não atrapalha, para você focar apenas na lógica.',
-        work_3_title: 'Latência Zero',
-        work_3_desc: 'Sem telas de carregamento. Tudo roda instantaneamente no seu navegador.',
+    // Sessão Features 
+        features_title: 'Projetado para o fluxo perfeito',
+        features_subtitle: 'Tudo o que você precisa para manter seus textos e anotações essenciais acessíveis.',
+        feat_1_title: 'Organização Inteligente',
+        feat_1_desc: 'Categorize seus códigos com um sistema de tags com autocomplete e marque seus itens mais importantes como favoritos.',
+        feat_2_title: 'Busca Ultrarrápida',
+        feat_2_desc: 'Encontre o que precisa em milissegundos. Filtre resultados dinamicamente por conteúdo, observações ou tags específicas.',
+        feat_3_title: 'Focado no Código',
+        feat_3_desc: 'Leitura profissional com destaque de sintaxe avançado (Syntax Highlighting) e cópia para a área de transferência com um clique.',
+        feat_4_title: 'Painel de Estatísticas',
+        feat_4_desc: 'Acompanhe seu uso com um dashboard que exibe o total de itens, o espaço ocupado em KB e um ranking dos códigos mais copiados.',
+        feat_5_title: '100% Local e Seguro',
+        feat_5_desc: 'Seus dados não vão para a nuvem. Tudo é salvo no seu navegador, com suporte a exportação e importação completa via arquivo JSON.',
+        feat_6_title: 'Experiência Premium',
+        feat_6_desc: 'Interface responsiva, tooltips dinâmicos e suporte nativo a múltiplos idiomas, projetada para não atrapalhar seu fluxo de trabalho.',
+        all_features_link: 'Ver todas as funcionalidades',
+
+    // Sessão Workflow
+        workflow_title: 'O fim da digitação repetitiva',
+        workflow_desc: 'Pare de reescrever as mesmas mensagens e trechos de código todos os dias. O Snippets funciona como uma extensão da sua memória, guardando seus textos mais usados para acesso instantâneo.',
+        work_1_title: 'Blocos Reutilizáveis',
+        work_1_desc: 'Crie um arsenal com e-mails, respostas frequentes, links e códigos que fazem parte da sua rotina diária.',
+        work_2_title: 'Cópia em Um Clique',
+        work_2_desc: 'Envie qualquer conteúdo direto para a sua área de transferência imediatamente, sem interrupções no seu fluxo.',
+        work_3_title: 'Carga Cognitiva Reduzida',
+        work_3_desc: 'Deixe de gastar energia lembrando formatos ou mensagens longas. A ferramenta memoriza os detalhes para você focar no resultado.',
+
+    // Sessão AI
+        ai_title: 'O seu cofre de Prompts para IA',
+        ai_desc: 'Trabalhar com Inteligência Artificial exige prompts longos e perfeitamente calibrados. O Snippets é o lugar ideal para guardar esses comandos complexos e encontrá-los em um segundo.',
+        ai_feat_1_title: 'Rótulos Simples para Textos Complexos',
+        ai_feat_1_desc: 'Guarde um comando gigantesco e complexo, mas encontre-o rapidamente buscando apenas pela observação simples, como "post instagram da loja".',
+        ai_feat_2_title: 'Zero Perda de Contexto',
+        ai_feat_2_desc: 'Nunca mais perca aquele comando perfeito que gerou o melhor resultado no ChatGPT, Claude ou Midjourney.',
+        ai_mockup_title: 'Post Instagram Maria...',
+        ai_mockup_prompt: 'Atue como um copywriter especialista em marketing digital e persuasão. Escreva uma legenda para o Instagram focada em conversão para a nova coleção de verão da loja. O tom de voz deve ser amigável, gerar escassez e focar no desejo do cliente final. Estruture em parágrafos curtos...',
+
+    // Sessão CTA
+        bottom_cta_title: 'Pronto para otimizar seu <br>fluxo de trabalho?',
+        bottom_cta_button: 'Abrir o Snippets',
     },
 
     footer: {
-        brand_desc: 'Criando ferramentas que capacitam desenvolvedores a escrever códigos mais limpos.',
+        brand_desc: 'Eliminando a repetição para que você foque no que realmente importa.',
         product_title: 'Produto',
         legal_title: 'Legal',
         connect_title: 'Conectar',

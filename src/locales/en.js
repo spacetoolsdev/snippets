@@ -125,39 +125,64 @@ export default {
         go_to_app: 'Launch App'
     },
 
+    // Página Inicial
     home: {
         title: 'Snippets - Organize your code effortlessly',
         description: 'The ultimate tool for developers to store and manage code snippets with elegance.',
+    
+    // Sessão Hero
         badge_text: 'Snippets v1.0 is Live',
         hero_title_1: 'Capture.',
         hero_title_highlight: 'Organize.',
         hero_title_2: 'Scale.',
-        hero_subtitle: 'The premium code manager designed for minimalist developers. Save your logic, find it instantly, and code faster.',
+        hero_subtitle: 'The smart vault for your recurring texts, prompts, and information. Save what matters, access it instantly, and produce much faster.',
         cta_button: 'Get Started',
         secondary_button: 'Explore Features',
-        features_title: 'Designed for workflow perfection',
-        features_subtitle: 'Everything you need to keep your codebase in your head, without keeping it in your head.',
-        feat_1_title: 'Instant Search',
-        feat_1_desc: 'Find any piece of code in milliseconds. Search by content, tags, or personal observations.',
-        feat_2_title: 'Smart Tagging',
-        feat_2_desc: 'Categorize your snippets with a highly efficient, auto-completing tag system.',
-        feat_3_title: 'Local First',
-        feat_3_desc: 'Your code stays with you. Export and import your entire library with a single click.',
+
+    // Sessão Features 
+        features_title: 'Designed for a perfect workflow',
+        features_subtitle: 'Everything you need to keep your essential texts and notes accessible.',
+        feat_1_title: 'Smart Organization',
+        feat_1_desc: 'Categorize your snippets with an autocomplete tag system and mark your most important items as favorites.',
+        feat_2_title: 'Lightning Fast Search',
+        feat_2_desc: 'Find what you need in milliseconds. Filter results dynamically by content, detailed notes, or specific tags.',
+        feat_3_title: 'Code-Centric Design',
+        feat_3_desc: 'Professional readability with advanced syntax highlighting and one-click copy to your clipboard.',
+        feat_4_title: 'Analytics Dashboard',
+        feat_4_desc: 'Track your workflow with a dashboard showing total items, memory usage in KB, and a ranking of your most copied snippets.',
+        feat_5_title: '100% Local & Secure',
+        feat_5_desc: 'Your data stays off the cloud. Everything is saved in your browser, with full JSON export and import support for backups.',
+        feat_6_title: 'Premium Experience',
+        feat_6_desc: 'Fully responsive interface, dynamic tooltips, and native multilingual support, designed to stay out of your way.',
+        all_features_link: 'Explore all features',
+
+    // Sessão Workflow
+        workflow_title: 'The end of repetitive typing',
+        workflow_desc: 'Stop rewriting the same messages and code blocks every day. Snippets acts as an extension of your memory, storing your most-used texts for instant access.',
+        work_1_title: 'Reusable Blocks',
+        work_1_desc: 'Build a personal library of emails, frequent replies, links, and code snippets that are part of your daily routine.',
+        work_2_title: 'One-Click Copy',
+        work_2_desc: 'Send any content directly to your clipboard instantly, without any interruptions to your workflow.',
+        work_3_title: 'Reduced Cognitive Load',
+        work_3_desc: 'Stop wasting energy remembering formats or long messages. The tool memorizes the details so you can focus on the results.',
+
+    // Sessão AI
+        ai_title: 'Your AI Prompt Vault',
+        ai_desc: 'Working with Artificial Intelligence requires long and perfectly calibrated prompts. Snippets is the ideal place to store these complex commands and find them in a second.',
+        ai_feat_1_title: 'Simple Labels for Complex Texts',
+        ai_feat_1_desc: 'Save a massive, complex command, but find it quickly by just searching for a simple observation, like "store instagram post".',
+        ai_feat_2_title: 'Zero Context Loss',
+        ai_feat_2_desc: 'Never again lose that perfect command that generated the best result in ChatGPT, Claude, or Midjourney.',
+        ai_mockup_title: 'Store Instagram Post...',
+        ai_mockup_prompt: 'Act as an expert copywriter in digital marketing and persuasion. Write an Instagram caption focused on conversion for the store\'s new summer collection. The tone of voice should be friendly, create scarcity, and focus on the final customer\'s desire. Structure it in short paragraphs...',
+
+    // Sessão CTA
         bottom_cta_title: 'Ready to optimize your coding workflow?',
         bottom_cta_button: 'Open Snippets App',
-
-        workflow_title: 'A seamless coding experience',
-        workflow_desc: 'Stop wasting time searching through old projects. Snippets integrates into your workflow with tools built for speed.',
-        work_1_title: 'Syntax Highlighting',
-        work_1_desc: 'Automatic formatting and color-coding for an aesthetic reading experience.',
-        work_2_title: 'Distraction Free',
-        work_2_desc: 'A minimalist interface that gets out of your way so you can focus on the logic.',
-        work_3_title: 'Zero Latency',
-        work_3_desc: 'No loading spinners. Everything runs instantly in your browser.',
     },
 
     footer: {
-        brand_desc: 'Building tools that empower developers to write cleaner code and stay organized.',
+        brand_desc: 'Eliminating repetition so you can focus on what truly matters.',
         product_title: 'Product',
         legal_title: 'Legal',
         connect_title: 'Connect',
