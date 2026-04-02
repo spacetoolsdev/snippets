@@ -48,9 +48,21 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
+        app: resolve(__dirname, 'app/index.html'),
+        
         main: resolve(__dirname, 'index.html'),
-        portuguese: resolve(__dirname, 'pt/index.html'),
-        app: resolve(__dirname, 'app/index.html')
+        about: resolve(__dirname, 'about/index.html'),
+        features: resolve(__dirname, 'features/index.html'),
+        insights: resolve(__dirname, 'insights/index.html'),
+        privacy: resolve(__dirname, 'privacy/index.html'),
+        terms: resolve(__dirname, 'terms/index.html'),
+        
+        pt_main: resolve(__dirname, 'pt/index.html'),
+        pt_about: resolve(__dirname, 'pt/informacoes/index.html'),
+        pt_features: resolve(__dirname, 'pt/funcionalidades/index.html'),
+        pt_insights: resolve(__dirname, 'pt/insights/index.html'),
+        pt_privacy: resolve(__dirname, 'pt/privacidade/index.html'),
+        pt_terms: resolve(__dirname, 'pt/termos/index.html')
       }
     }
   }

@@ -44,7 +44,7 @@
                     class="bg-text-primary text-text-dark px-8 py-4 rounded-full font-bold text-lg hover:bg-accent transition-all duration-300 shadow-[0_0_30px_rgba(var(--accent-rgb),0.3)] hover:scale-101 active:scale-98">
                     {{ home.cta_button }}
                 </a>
-                <a href="#features"
+                <a href="{{ links.features }}"
                     class="bg-bg-tertiary border border-border-secondary text-text-primary px-8 py-4 rounded-full font-bold text-lg hover:bg-bg-elevated transition-all duration-300">
                     {{ home.secondary_button }}
                 </a>
@@ -132,7 +132,7 @@
             </div>
 
             <div class="mt-16 text-center">
-                <a href="/features/"
+                <a href="{{ links.features }}"
                     class="inline-flex items-center gap-2 text-accent font-bold hover:text-text-primary transition-colors group text-lg">
                     {{ home.all_features_link }}
                     <svg class="w-5 h-5 fill-current group-hover:translate-x-1 transition-transform duration-300">

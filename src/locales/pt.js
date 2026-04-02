@@ -295,7 +295,7 @@ export default {
     },
 
     insights_page: {
-        title: 'Ideias de Uso | Snippets',
+        title: 'Ideias de Uso - Snippets',
         description: 'Descubra como o Snippets pode transformar a sua rotina e economizar horas do seu dia.',
         hero_title: 'O limite é a sua criatividade.',
         hero_subtitle: 'Explore formas inteligentes de usar o seu cofre e descubra como profissionais estão ganhando tempo e evitando o trabalho repetitivo.',
@@ -340,7 +340,7 @@ export default {
         idea_10_title: 'Expressões Regulares',
         idea_10_desc: 'Salve aqueles padrões complexos para validação de e-mail, senhas ou extração de dados que você sempre precisa testar novamente.',
 
-        idea_11_tag: '#conteudo',
+        idea_11_tag: '#conteúdo',
         idea_11_title: 'Documentação e Artigos',
         idea_11_desc: 'Mantenha templates de formatação Markdown para documentações de projetos (README.md) ou esqueletos de artigos para o seu blog.',
 
