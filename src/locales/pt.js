@@ -121,6 +121,7 @@ export default {
         insights: 'insights',
         privacy: 'privacidade',
         terms: 'termos',
+        '404': '404'
     },
 
     links: {
@@ -361,4 +362,58 @@ export default {
         idea_15_desc: 'Está aprendendo uma tecnologia nova? Crie seus próprios resumos com a sintaxe principal e exemplos práticos para consultar rapidamente.'
     },
 
+    privacy_page: {
+        title: 'Política de Privacidade - Snippets',
+        description: 'Entenda como o Snippets protege seus dados. Nós não lemos, não coletamos e não vendemos suas informações.',
+        
+        hero_title: 'Política de Privacidade',
+        hero_subtitle: 'O seu código e os seus textos são apenas seus. E sempre serão.',
+        last_updated: 'Última atualização: Abril de 2026',
+        
+        s1_title: '1. Armazenamento Local (Offline-First)',
+        s1_desc: 'O Snippets foi construído com foco absoluto na sua privacidade. Nós não utilizamos bancos de dados em nuvem para guardar o seu conteúdo. Todos os textos, códigos, tags e configurações que você cria são salvos exclusivamente no seu navegador (usando uma tecnologia chamada LocalStorage). Isso significa que seus dados nunca saem do seu dispositivo.',
+        
+        s2_title: '2. Coleta e Uso de Dados',
+        s2_desc: 'Nós não coletamos, não rastreamos, não analisamos e não temos acesso ao conteúdo que você salva no Snippets. A única informação que o seu navegador armazena é a sua preferência de idioma, para garantir que o site carregue corretamente na sua próxima visita.',
+        
+        s3_title: '3. Compartilhamento com Terceiros',
+        s3_desc: 'Como não coletamos os seus dados pessoais ou o conteúdo dos seus snippets, é impossível vendê-los ou compartilhá-los com terceiros. A ferramenta funciona de maneira autônoma e independente na sua máquina.',
+        
+        s4_title: '4. Controle Total do Usuário',
+        s4_desc: 'Você tem o controle absoluto sobre as suas informações. A qualquer momento, você pode exportar toda a sua base de dados em um formato JSON seguro, ou utilizar a opção "Reset" dentro do aplicativo para apagar permanentemente todos os dados do seu navegador, sem deixar rastros.',
+    
+        s5_title: '5. Google Analytics e Estatísticas',
+        s5_desc: 'Utilizamos o Google Analytics em nosso site apenas para entender o comportamento geral dos visitantes (como quais páginas são mais acessadas e o tipo de dispositivo utilizado). Essas informações são agregadas, anônimas e servem exclusivamente para melhorarmos a experiência do usuário e o desempenho do site. É importante reforçar que essas estatísticas de navegação não têm qualquer ligação com o conteúdo que você salva localmente no seu "cofre" pessoal.',
+    },
+
+    terms_page: {
+        title: 'Termos de Uso - Snippets',
+        description: 'Leia os termos de uso do Snippets e entenda suas responsabilidades e as regras de utilização da plataforma.',
+        
+        hero_title: 'Termos de Uso',
+        hero_subtitle: 'As regras de utilização do Snippets, explicadas de forma clara e transparente.',
+        last_updated: 'Última atualização: Abril de 2026',
+        
+        s1_title: '1. Aceitação dos Termos',
+        s1_desc: 'Ao acessar e utilizar o Snippets, você concorda em cumprir e ficar vinculado a estes Termos de Uso. Se você não concordar com qualquer parte destes termos, não deverá utilizar a ferramenta.',
+        
+        s2_title: '2. Responsabilidade pelos Dados e Backups',
+        s2_desc: 'O Snippets opera exclusivamente no armazenamento local (LocalStorage) do seu navegador. Nós não temos acesso, não realizamos backups em nuvem e não conseguimos restaurar informações perdidas. A responsabilidade por exportar e manter cópias de segurança (backups) dos seus dados é inteiramente sua. Limpar os dados de navegação ou o cache do seu navegador resultará na exclusão permanente dos seus snippets.',
+        
+        s3_title: '3. Uso da Ferramenta',
+        s3_desc: 'Você concorda em utilizar o Snippets apenas para fins lícitos e de maneira que não infrinja os direitos de terceiros, nem restrinja ou iniba o uso e usufruto da ferramenta por qualquer outra pessoa. O conteúdo que você salva localmente é de sua total responsabilidade.',
+        
+        s4_title: '4. Propriedade Intelectual',
+        s4_desc: 'Todo o conteúdo inserido por você no seu cofre pertence a você. No entanto, o código-fonte, o design, a interface e a marca do Snippets são propriedades exclusivas de seus desenvolvedores e estão protegidos pelas leis de direitos autorais e propriedade intelectual.',
+        
+        s5_title: '5. Isenção de Garantias e Limitação de Responsabilidade',
+        s5_desc: 'O Snippets é fornecido "no estado em que se encontra" (as is), sem garantias de qualquer tipo, expressas ou implícitas. Em nenhuma circunstância seremos responsáveis por quaisquer danos diretos, indiretos, incidentais ou perda de dados decorrentes do uso ou da incapacidade de usar a nossa ferramenta.'
+    },
+
+    not_found: {
+        title: 'Página não encontrada - Snippets',
+        heading: 'Página não encontrada.',
+        description: 'A página que você está procurando não existe, foi movida ou o link está quebrado.',
+        back_button: 'Voltar para o Início',
+    },
 };

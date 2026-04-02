@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex">
+    <script>
+        const supported = ["pt"];
+        const saved = localStorage.getItem('snippetsLang');
+        const browser = navigator.language.split('-')[0];
+        const lang = saved || browser;
+
+        if (supported.includes(lang)) {
+            window.location.replace('/' + lang + '/404/');
+        } else {
+            window.location.replace('/404/');
+        }
+    </script>
+    <title>Redirecting...</title>
+</head>
+<body>
+</body>
+</html>

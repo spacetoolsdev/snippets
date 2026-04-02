@@ -2,7 +2,7 @@
     <nav
         class="bg-bg-primary/60 backdrop-blur-md border border-white/10 rounded-full pl-4 pr-2.5 py-2.5 flex items-center justify-between shadow-2xl">
 
-        <a href="/" class="flex items-center">
+        <a href="{{ links.home }}" class="flex items-center">
             <img src="/snippets.svg" alt="Logo" class="h-8 w-auto">
         </a>
         <div class="flex items-center gap-8 ml-auto">
@@ -37,11 +37,11 @@
 
                     <div id="langPopover"
                         class="absolute top-full right-0 mt-4 w-36 bg-bg-elevated/90 backdrop-blur-xl border border-white/10 rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.5)] opacity-0 translate-y-2 pointer-events-none transition-all duration-300 flex flex-col p-1.5 z-50">
-                        <a href="/"
+                        <a href="/" data-lang="en"
                             class="flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-bold transition-all duration-300 {{ lang == 'en' ? 'bg-accent/10 text-accent' : 'text-text-secondary hover:bg-bg-tertiary hover:text-text-primary' }}">
                             English
                         </a>
-                        <a href="/pt/"
+                        <a href="/pt/" data-lang="pt"
                             class="flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-bold transition-all duration-300 {{ lang == 'pt' ? 'bg-accent/10 text-accent' : 'text-text-secondary hover:bg-bg-tertiary hover:text-text-primary' }}">
                             Português
                         </a>

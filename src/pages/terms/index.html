@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ terms_page.title }}</title>
+    <meta name="description" content="{{ terms_page.description }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="stylesheet" href="/src/style.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+
+<body class="bg-bg-primary text-text-primary font-sans antialiased overflow-x-hidden selection:bg-accent selection:text-text-dark">
+
+    <div id="global-header-placeholder"></div>
+
+    <div class="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#662D91] rounded-[100%] blur-[180px] opacity-20 pointer-events-none -z-10"></div>
+
+    <main class="w-full flex flex-col items-center pt-40 md:pt-52">
+
+        <section class="w-[90%] max-w-[800px] flex flex-col items-center text-center px-4 relative z-10 mb-16">
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+                {{ terms_page.hero_title }}
+            </h1>
+            <p class="text-lg md:text-xl text-text-secondary leading-relaxed mb-6">
+                {{ terms_page.hero_subtitle }}
+            </p>
+            <p class="text-sm font-mono text-accent/80 border border-accent/20 bg-accent/5 px-4 py-1.5 rounded-full">
+                {{ terms_page.last_updated }}
+            </p>
+        </section>
+
+        <section class="w-[90%] max-w-[800px] relative z-10 mx-auto pb-20 md:pb-40">
+            <div class="bg-bg-elevated/30 backdrop-blur-md border border-border-secondary p-8 md:p-14 rounded-3xl flex flex-col gap-10">
+                
+                <div>
+                    <h2 class="text-2xl font-bold mb-4 text-text-primary">{{ terms_page.s1_title }}</h2>
+                    <p class="text-lg text-text-secondary leading-relaxed">{{ terms_page.s1_desc }}</p>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl font-bold mb-4 text-text-primary">{{ terms_page.s2_title }}</h2>
+                    <p class="text-lg text-text-secondary leading-relaxed">{{ terms_page.s2_desc }}</p>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl font-bold mb-4 text-text-primary">{{ terms_page.s3_title }}</h2>
+                    <p class="text-lg text-text-secondary leading-relaxed">{{ terms_page.s3_desc }}</p>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl font-bold mb-4 text-text-primary">{{ terms_page.s4_title }}</h2>
+                    <p class="text-lg text-text-secondary leading-relaxed">{{ terms_page.s4_desc }}</p>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl font-bold mb-4 text-text-primary">{{ terms_page.s5_title }}</h2>
+                    <p class="text-lg text-text-secondary leading-relaxed">{{ terms_page.s5_desc }}</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <div id="global-footer-placeholder"></div>
+
+    <script type="module" src="/src/site/main.js"></script>
+</body>
+</html>

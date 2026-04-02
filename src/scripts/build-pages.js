@@ -5,31 +5,67 @@ import pt from '../locales/pt.js';
 import en from '../locales/en.js';
 
 const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename); // /src/scripts
+const __dirname = path.dirname(__filename);
 
 const locales = { pt, en };
-const domain = 'https://seusite.com'; // TODO: Altere para o domínio real do app
+const domain = 'https://snippets.dev';
 
-// Ajuste dos caminhos baseados na pasta src/
 const pagesDir = path.resolve(__dirname, '../pages');
 const componentsDir = path.resolve(__dirname, '../components');
-const rootDir = path.resolve(__dirname, '../../'); // Raiz do projeto
+const rootDir = path.resolve(__dirname, '../../');
 
-// Lendo os templates do Header e Footer
 const headerTemplate = fs.readFileSync(path.join(componentsDir, 'header.html'), 'utf-8');
 const footerTemplate = fs.readFileSync(path.join(componentsDir, 'footer.html'), 'utf-8');
 
 function getNestedValue(obj, objPath) {
-    return objPath.split('.').reduce((acc, part) => acc && acc[part], obj);
+    const value = objPath.split('.').reduce((acc, part) => acc && acc[part], obj);
+    return typeof value === 'string' ? value : undefined;
 }
 
-// Função para processar chaves {{ }} em um texto HTML
 function translateHTML(htmlText, locale) {
     return htmlText.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (match, p1) => {
-        if (p1 === 'lang') return locale.lang;
+        if (p1 === 'lang') return locale.lang || 'en';
         const value = getNestedValue(locale, p1);
         return value !== undefined ? value : match;
     });
+}
+
+function generateRootRedirect404() {
+    const localesDir = path.resolve(__dirname, '../locales');
+    const publicDir = path.resolve(__dirname, '../../public');
+    
+    const supportedLangs = fs.readdirSync(localesDir)
+        .map(file => file.replace('.js', ''))
+        .filter(lang => lang !== 'en');
+
+    const htmlContent = `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex">
+    <script>
+        const supported = ${JSON.stringify(supportedLangs)};
+        const saved = localStorage.getItem('snippetsLang');
+        const browser = navigator.language.split('-')[0];
+        const lang = saved || browser;
+
+        if (supported.includes(lang)) {
+            window.location.replace('/' + lang + '/404/');
+        } else {
+            window.location.replace('/404/');
+        }
+    </script>
+    <title>Redirecting...</title>
+</head>
+<body>
+</body>
+</html>`;
+
+    if (!fs.existsSync(publicDir)) {
+        fs.mkdirSync(publicDir, { recursive: true });
+    }
+    fs.writeFileSync(path.join(publicDir, '404.html'), htmlContent, 'utf-8');
+    console.log(`✓ Redirect 404 dinâmico gerado em public/404.html para: ${supportedLangs.join(', ')}`);
 }
 
 function buildPages() {
@@ -41,11 +77,21 @@ function buildPages() {
 
         const template = fs.readFileSync(pagePath, 'utf-8');
 
+        const alternateLinks = [];
+        for (const [lKey, lData] of Object.entries(locales)) {
+            let rName = lData.routes?.[page] ?? page;
+            if (rName === 'home') rName = '';
+            const url = lKey === 'en'
+                ? `${domain}/${rName ? rName + '/' : ''}`
+                : `${domain}/${lKey}/${rName ? rName + '/' : ''}`;
+            alternateLinks.push(`<link rel="alternate" hreflang="${lKey}" href="${url}">`);
+        }
+        const alternateTagsHTML = alternateLinks.join('\n    ');
+
         for (const [langKey, locale] of Object.entries(locales)) {
             let routeName = locale.routes?.[page] ?? page;
-            const isDefault = langKey === 'en'; // Inglês como raiz
+            const isDefault = langKey === 'en';
             
-            // Regra para a Landing Page (home) ficar na raiz e não em /home/
             if (routeName === 'home') {
                 routeName = '';
             }
@@ -60,26 +106,26 @@ function buildPages() {
                 ? `${domain}/${routeName ? routeName + '/' : ''}`
                 : `${domain}/${langKey}/${routeName ? routeName + '/' : ''}`;
 
-            // 1. Traduz e prepara o Header e Footer específicos para este idioma
-            let translatedHeader = translateHTML(headerTemplate, locale);
-            let translatedFooter = translateHTML(footerTemplate, locale);
+            let fullHtml = template
+                .replace(/<div\s+id="global-header-placeholder"\s*>\s*<\/div>/i, headerTemplate)
+                .replace(/<div\s+id="global-footer-placeholder"\s*>\s*<\/div>/i, footerTemplate);
 
-            // 2. Traduz a página inteira
-            let html = translateHTML(template, locale);
+            let html = translateHTML(fullHtml, locale);
             html = html.replace(/\{\{\s*canonical_url\s*\}\}/g, canonicalUrl);
-
-            // 3. Injeta o Header e Footer nos placeholders
-            html = html.replace(/<div\s+id="global-header-placeholder"\s*>\s*<\/div>/i, translatedHeader);
-            html = html.replace(/<div\s+id="global-footer-placeholder"\s*>\s*<\/div>/i, translatedFooter);
+            
+            const metaSupportedLocales = `<meta name="supported-locales" content="${Object.keys(locales).join(',')}">`;
+            html = html.replace('</head>', `    ${alternateTagsHTML}\n    ${metaSupportedLocales}\n</head>`);
 
             if (!fs.existsSync(outDirPath)) {
                 fs.mkdirSync(outDirPath, { recursive: true });
             }
 
             fs.writeFileSync(outFilePath, html, 'utf-8');
-            console.log(`Página gerada: ${outFilePath}`);
+            console.log(`✓ Página gerada: ${langKey.toUpperCase()} -> ${outFilePath}`);
         }
     }
+    
+    generateRootRedirect404();
 }
 
 buildPages();

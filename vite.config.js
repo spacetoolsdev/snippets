@@ -56,13 +56,15 @@ export default defineConfig({
         insights: resolve(__dirname, 'insights/index.html'),
         privacy: resolve(__dirname, 'privacy/index.html'),
         terms: resolve(__dirname, 'terms/index.html'),
+        not_found: resolve(__dirname, '404/index.html'),
         
         pt_main: resolve(__dirname, 'pt/index.html'),
         pt_about: resolve(__dirname, 'pt/informacoes/index.html'),
         pt_features: resolve(__dirname, 'pt/funcionalidades/index.html'),
         pt_insights: resolve(__dirname, 'pt/insights/index.html'),
         pt_privacy: resolve(__dirname, 'pt/privacidade/index.html'),
-        pt_terms: resolve(__dirname, 'pt/termos/index.html')
+        pt_terms: resolve(__dirname, 'pt/termos/index.html'),
+        pt_not_found: resolve(__dirname, 'pt/404/index.html'),
       }
     }
   }

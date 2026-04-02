@@ -120,7 +120,8 @@ export default {
         about: 'about',
         insights: 'insights',
         privacy: 'privacy',
-        terms: 'terms'
+        terms: 'terms',
+        '404': '404'
     },
 
     links: {
@@ -359,5 +360,60 @@ export default {
         idea_15_tag: '#learning',
         idea_15_title: 'Personal Cheat Sheets',
         idea_15_desc: 'Learning a new technology? Create your own cheat sheets with the core syntax and practical examples for quick reference.'
+    },
+
+    privacy_page: {
+        title: 'Privacy Policy - Snippets',
+        description: 'Understand how Snippets protects your data. We do not read, collect, or sell your information.',
+        
+        hero_title: 'Privacy Policy',
+        hero_subtitle: 'Your code and texts are yours alone. And they always will be.',
+        last_updated: 'Last updated: April 2026',
+        
+        s1_title: '1. Local Storage (Offline-First)',
+        s1_desc: 'Snippets was built with an absolute focus on your privacy. We do not use cloud databases to store your content. All the texts, code, tags, and settings you create are saved exclusively in your browser (using a technology called LocalStorage). This means your data never leaves your device.',
+        
+        s2_title: '2. Data Collection and Use',
+        s2_desc: 'We do not collect, track, analyze, or have access to the content you save in Snippets. The only information your browser stores is your language preference, to ensure the site loads correctly on your next visit.',
+        
+        s3_title: '3. Third-Party Sharing',
+        s3_desc: 'Since we do not collect your personal data or the content of your snippets, it is impossible for us to sell or share them with third parties. The tool runs autonomously and independently on your machine.',
+        
+        s4_title: '4. Total User Control',
+        s4_desc: 'You have absolute control over your information. At any time, you can export your entire database in a secure JSON format, or use the "Reset" option within the application to permanently erase all data from your browser, leaving no trace.',
+    
+        s5_title: '5. Google Analytics & Statistics',
+        s5_desc: 'We use Google Analytics on our website solely to understand general visitor behavior (such as which pages are most visited and the type of device used). This information is aggregated, anonymous, and used exclusively to improve user experience and site performance. It is important to emphasize that these browsing statistics have no connection to the content you save locally in your personal "vault".',
+    },
+
+    terms_page: {
+        title: 'Terms of Use - Snippets',
+        description: 'Read the Snippets terms of use to understand your responsibilities and the platform\'s rules of operation.',
+        
+        hero_title: 'Terms of Use',
+        hero_subtitle: 'The rules for using Snippets, explained clearly and transparently.',
+        last_updated: 'Last updated: April 2026',
+        
+        s1_title: '1. Acceptance of Terms',
+        s1_desc: 'By accessing and using Snippets, you agree to comply with and be bound by these Terms of Use. If you do not agree with any part of these terms, you should not use the tool.',
+        
+        s2_title: '2. Data Responsibility and Backups',
+        s2_desc: 'Snippets operates exclusively within your browser\'s local storage (LocalStorage). We do not have access to, perform cloud backups of, or have the ability to restore lost information. The responsibility for exporting and keeping secure backups of your data is entirely yours. Clearing your browser data or cache will result in the permanent deletion of your snippets.',
+        
+        s3_title: '3. Acceptable Use',
+        s3_desc: 'You agree to use Snippets only for lawful purposes and in a way that does not infringe the rights of, restrict, or inhibit anyone else\'s use and enjoyment of the tool. The content you save locally is your sole responsibility.',
+        
+        s4_title: '4. Intellectual Property',
+        s4_desc: 'All content you enter into your vault belongs to you. However, the source code, design, interface, and branding of Snippets are the exclusive property of its developers and are protected by copyright and intellectual property laws.',
+        
+        s5_title: '5. Disclaimer of Warranties and Limitation of Liability',
+        s5_desc: 'Snippets is provided "as is" without any guarantees or warranties of any kind, either express or implied. Under no circumstances shall we be liable for any direct, indirect, incidental damages, or data loss arising from the use or inability to use our tool.'
+    },
+
+    not_found: {
+        title: 'Page not found | Snippets',
+        heading: 'Page not found.',
+        description: 'The page you are looking for does not exist, has been moved, or the link is broken.',
+        back_button: 'Back to Home'
     },
 };

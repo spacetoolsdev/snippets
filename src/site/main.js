@@ -1,9 +1,20 @@
 document.addEventListener('DOMContentLoaded', async () => {
     // --- 1. CONFIGURAÇÃO DE IDIOMAS (REDIRECIONAMENTO) ---
-    const localeFiles = import.meta.glob('../locales/*.js');
-    const availableLocales = Object.keys(localeFiles).map(path => 
-        path.replace('../locales/', '').replace('.js', '')
-    );
+    const metaTag = document.querySelector('meta[name="supported-locales"]');
+    let availableLocales = ['en'];
+    
+    if (metaTag) {
+        // Plano A: Pega da Meta Tag gerada no build
+        availableLocales = metaTag.content.split(',');
+    } else {
+        // Plano B: Backup dinâmico de segurança lendo as tags de alternate
+        const alternates = document.querySelectorAll('link[rel="alternate"]');
+        if (alternates.length > 0) {
+            availableLocales = Array.from(alternates).map(l => l.hreflang);
+        } else {
+            availableLocales = ['en', 'pt']; // Fallback de emergência
+        }
+    }
 
     const getTargetLang = () => {
         const saved = localStorage.getItem('snippetsLang');
@@ -71,18 +82,34 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (isOpen) {
                 closeLangPopover();
             } else {
-                closeMobileMenu(); // Fecha o mobile se abrir idioma
+                closeMobileMenu();
                 langPopover.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
                 langChevron?.classList.add('rotate-180');
             }
         });
 
         langPopover.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                const href = link.getAttribute('href');
-                const selectedLang = href.includes('/pt/') ? 'pt' : 'en';
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                const selectedLang = link.getAttribute('data-lang');
+                if (!selectedLang) return;
+                
                 localStorage.setItem('snippetsLang', selectedLang);
                 closeLangPopover();
+
+                const alternateLink = document.querySelector(`link[rel="alternate"][hreflang="${selectedLang}"]`);
+                
+                if (alternateLink && alternateLink.href) {
+                    try {
+                        const targetUrl = new URL(alternateLink.href);
+                        window.location.href = targetUrl.pathname;
+                    } catch(err) {
+                        window.location.href = alternateLink.href;
+                    }
+                } else {
+                    window.location.href = selectedLang === 'en' ? '/' : `/${selectedLang}/`;
+                }
             });
         });
     }
