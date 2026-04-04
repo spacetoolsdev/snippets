@@ -163,8 +163,8 @@ export default {
 
     // Página Inicial
     home: {
-        title: 'Snippets - Organize seu código sem esforço',
-        description: 'A ferramenta definitiva para desenvolvedores gerenciarem snippets de código com elegância.',
+        title: 'Snippets - Pare de digitar as mesmas coisas todos os dias',
+        description: 'Organize seus blocos de texto e código mais usados. Acesse instantaneamente, copie com um clique e elimine o trabalho repetitivo.',
 
         // Sessão Hero
         badge_text: 'Snippets v1.0 já está no ar',
@@ -220,7 +220,8 @@ export default {
     // Página Features
     features_page: {
         title: 'Funcionalidades - Snippets',
-        description: 'Conheça todas as ferramentas que fazem do Snippets o melhor cofre para os seus textos e códigos.',
+        description: 'Conheça todas as ferramentas que fazem do Snippets o melhor repositório para os seus textos e códigos.',
+
         hero_title: 'Tudo o que você precisa em um só lugar.',
         hero_subtitle: 'Uma ferramenta construída com foco absoluto em performance, organização e privacidade para otimizar o seu fluxo de trabalho diário.',
 
@@ -275,6 +276,8 @@ export default {
 
     about_page: {
         title: 'Sobre o Snippets',
+        description: 'Descubra a história por trás do Snippets, seu arquivo pessoal offline criado para eliminar a digitação repetitiva e acelerar seu fluxo de trabalho.',
+
         hero_title: 'Onde a repetição termina e a eficiência começa.',
         hero_subtitle: 'No dia a dia do desenvolvimento e da criação digital, o tempo é o recurso mais escasso. Frequentemente, o desperdiçamos, reescrevendo ou relembrando configurações.',
         
@@ -300,6 +303,7 @@ export default {
     insights_page: {
         title: 'Ideias de Uso - Snippets',
         description: 'Descubra como o Snippets pode transformar a sua rotina e economizar horas do seu dia.',
+        
         hero_title: 'O limite é a sua criatividade.',
         hero_subtitle: 'Explore formas inteligentes de usar o seu cofre e descubra como profissionais estão ganhando tempo e evitando o trabalho repetitivo.',
 

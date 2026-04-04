@@ -4,11 +4,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
     <title>{{ features_page.title }}</title>
     <meta name="description" content="{{ features_page.description }}">
+    <meta name="author" content="Jefferson Elias">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#1a1a1a">
+
     <link rel="canonical" href="{{ canonical_url }}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:title" content="{{ features_page.title }}">
+    <meta property="og:description" content="{{ features_page.description }}">
+    <meta property="og:image" content="/og-image.png">
+    <meta property="og:site_name" content="Snippets">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="{{ canonical_url }}">
+    <meta name="twitter:title" content="{{ features_page.title }}">
+    <meta name="twitter:description" content="{{ features_page.description }}">
+    <meta name="twitter:image" content="/og-image.png">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "{{ features_page.title }}",
+        "description": "{{ features_page.description }}",
+        "url": "{{ canonical_url }}",
+        "author": {
+            "@type": "Person",
+            "name": "Jefferson Elias",
+            "url": "https://github.com/jefferson-elias"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Space Tools dev",
+            "url": "https://github.com/spacetoolsdev"
+        }
+    }
+    </script>
+
     <link rel="stylesheet" href="/src/style.css">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 
 <body

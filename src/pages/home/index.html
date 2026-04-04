@@ -4,11 +4,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
     <title>{{ home.title }}</title>
     <meta name="description" content="{{ home.description }}">
+    <meta name="author" content="Jefferson Elias">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#1a1a1a">
+
     <link rel="canonical" href="{{ canonical_url }}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:title" content="{{ home.title }}">
+    <meta property="og:description" content="{{ home.description }}">
+    <meta property="og:image" content="/og-image.jpg">
+    <meta property="og:site_name" content="Snippets">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="{{ canonical_url }}">
+    <meta name="twitter:title" content="{{ home.title }}">
+    <meta name="twitter:description" content="{{ home.description }}">
+    <meta name="twitter:image" content="/og-image.jpg">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Snippets",
+        "operatingSystem": "WebBrowser",
+        "applicationCategory": "DeveloperApplication",
+        "url": "{{ canonical_url }}",
+        "description": "{{ home.description }}",
+        "author": {
+            "@type": "Person",
+            "name": "Jefferson Elias",
+            "url": "https://github.com/jefferson-elias"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Space Tools dev",
+            "url": "https://github.com/spacetoolsdev"
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+
     <link rel="stylesheet" href="/src/style.css">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 
 <body
@@ -271,9 +318,9 @@
 
                         <div class="flex gap-2 mb-5 px-1">
                             <span
-                                class="text-xs bg-white/5 text-text-secondary px-3 py-1.5 rounded-full">#chatgpt</span>
+                                class="text-[10px] bg-white/5 text-text-secondary px-2 py-0.5 rounded-full">#chatgpt</span>
                             <span
-                                class="text-xs bg-white/5 text-text-secondary px-3 py-1.5 rounded-full">#marketing</span>
+                                class="text-[10px] bg-white/5 text-text-secondary px-2 py-0.5 rounded-full">#marketing</span>
                         </div>
 
                         <div class="flex justify-between items-center pt-4 border-t border-white/5">

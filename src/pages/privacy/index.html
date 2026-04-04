@@ -4,11 +4,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
     <title>{{ privacy_page.title }}</title>
     <meta name="description" content="{{ privacy_page.description }}">
+    <meta name="author" content="Jefferson Elias">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#1a1a1a">
+
     <link rel="canonical" href="{{ canonical_url }}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:title" content="{{ privacy_page.title }}">
+    <meta property="og:description" content="{{ privacy_page.description }}">
+    <meta property="og:site_name" content="Snippets">
+
     <link rel="stylesheet" href="/src/style.css">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 
 <body class="bg-bg-primary text-text-primary font-sans antialiased overflow-x-hidden selection:bg-accent selection:text-text-dark">

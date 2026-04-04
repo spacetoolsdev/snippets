@@ -163,8 +163,8 @@ export default {
 
     // Página Inicial
     home: {
-        title: 'Snippets - Organize your code effortlessly',
-        description: 'The ultimate tool for developers to store and manage code snippets with elegance.',
+        title: 'Snippets - Stop typing the same things every day',
+        description: 'Organize your most-used text and code blocks. Access them instantly, copy with one click, and eliminate repetitive work.',
     
         // Sessão Hero
         badge_text: 'Snippets v1.0 is Live',
@@ -275,6 +275,8 @@ export default {
 
     about_page: {
         title: 'About Snippets',
+        description: 'Discover the story behind Snippets, your offline-first personal vault designed to eliminate repetitive typing and speed up your workflow.',
+
         hero_title: 'Where repetition ends and efficiency begins.',
         hero_subtitle: 'In the day-to-day of development and digital creation, time is the scarcest resource. We often waste it rewriting or recalling configurations.',
         
@@ -300,6 +302,7 @@ export default {
     insights_page: {
         title: 'Use Cases & Ideas | Snippets',
         description: 'Discover how Snippets can transform your routine and save hours of your day.',
+        
         hero_title: 'The limit is your creativity.',
         hero_subtitle: 'Explore smart ways to use your vault and discover how professionals are saving time and eliminating repetitive work.',
 
