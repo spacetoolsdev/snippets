@@ -27,7 +27,7 @@ export function renderItems() {
     itemsToRender.forEach(item => {
         const realIndex = state.allItems.findIndex(i => i.text === item.text && JSON.stringify(i.tags) === JSON.stringify(item.tags));
         const li = document.createElement('li');
-        li.className = 'bg-bg-elevated p-4 mb-2.5 rounded-lg flex flex-col transition-colors duration-300 hover:bg-bg-item-hover';
+        li.className = 'bg-bg-elevated p-4 mb-4 rounded-lg flex flex-col transition-colors duration-300';
 
         const itemInfoDiv = document.createElement('div');
         itemInfoDiv.className = 'flex flex-col w-full';
@@ -37,7 +37,7 @@ export function renderItems() {
         pre.className = 'm-0 bg-transparent p-0';
         const code = document.createElement('code');
         code.textContent = item.text;
-        code.className = 'block whitespace-pre-wrap break-all text-[15px] bg-transparent rounded border border-border-secondary p-2.5';
+        code.className = 'block whitespace-pre-wrap break-all text-[15px] bg-transparent rounded-md border border-border-secondary p-2.5';
 
         if (item.isCode) {
             const languageTag = item.tags?.find(tag => ['js', 'javascript', 'html', 'css', 'python', 'php'].includes(tag.toLowerCase()));

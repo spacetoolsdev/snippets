@@ -25,12 +25,18 @@ export function closeMobileMenu() {
 export function initUI() {
     const preloader = document.getElementById('preloader');
     
-    setTimeout(() => {
-        if (preloader) {
-            preloader.classList.add('opacity-0', 'pointer-events-none');
-            setTimeout(() => preloader.remove(), 500);
+    if (preloader) {
+        // Se o CSS já escondeu a tela via head script, só removemos do DOM imediatamente
+        if (document.documentElement.classList.contains('skip-preloader')) {
+            preloader.remove();
+        } else {
+            // Se for carregamento fresco, fazemos a animação de saída suave
+            setTimeout(() => {
+                preloader.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => preloader.remove(), 500);
+            }, 700);
         }
-    }, 700);
+    }
 
     const sidebar = document.getElementById('sidebar');
     const sidebarToggle = document.getElementById('sidebarToggle');
@@ -85,8 +91,9 @@ export function initUI() {
     if (sidebar) {
         sidebar.addEventListener('click', (event) => {
             const btn = event.target.closest('button');
+            const link = event.target.closest('a');
             
-            if (btn && btn.id !== 'sidebarToggle') {
+            if ((btn && btn.id !== 'sidebarToggle') || link) {
                 closeMobileMenu();
             }
         });

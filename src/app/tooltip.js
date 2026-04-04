@@ -14,9 +14,10 @@ export function initTooltips() {
         }
 
         const isMenuMinimized = document.documentElement.style.getPropertyValue('--width-sidebar') === '90px';
-        const isMenuAction = target.closest('aside') && target.tagName === 'BUTTON';
+        const isMenuAction = target.closest('aside');
+        const isFloatingSidebarBtn = target.id === 'sidebarToggle' || target.id === 'backToSiteBtn';
         
-        if (isMenuAction && !isMenuMinimized && target.id !== 'sidebarToggle') return;
+        if (isMenuAction && !isMenuMinimized && !isFloatingSidebarBtn) return;
 
         globalTooltip.textContent = target.getAttribute('data-tooltip');
         globalTooltip.classList.remove('hidden');
@@ -26,7 +27,7 @@ export function initTooltips() {
         
         let top, left;
 
-        if (isMenuAction || target.id === 'sidebarToggle') {
+        if (isMenuAction || isFloatingSidebarBtn) {
             top = targetRect.top + (targetRect.height / 2) - (tooltipRect.height / 2);
             left = targetRect.right + 10;
             

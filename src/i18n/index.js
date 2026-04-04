@@ -36,7 +36,12 @@ async function loadTranslations(lang) {
     }
 }
 
+// Logica que troca o título genéico pelo traduzido
 export function translatePage() {
+    if (translations['app_title']) {
+        document.title = translations['app_title'];
+    }
+
     const elements = document.querySelectorAll('*');
     elements.forEach(el => {
         if (el.childNodes.length > 0) {

@@ -1,13 +1,42 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ app_title }}</title>
+    <title>Snippets</title>
+
+    <meta name="description" content="Your personal and secure vault for code snippets and technical notes.">
+    <meta name="author" content="Jefferson Elias - Space Tools dev">
+    <meta name="robots" content="noindex, nofollow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Snippets App">
+    <meta property="og:description" content="Your personal and secure vault for code snippets and technical notes.">
+    <meta property="og:image" content="https://snippets.spacetools.dev/og-image.png"> 
+    <meta property="og:url" content="https://snippets.spacetools.dev/app/">
+
+    <meta name="theme-color" content="#1a1a1a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <script>
+        try {
+            const nav = performance.getEntriesByType("navigation")[0];
+            const isReload = nav && (nav.type === 'reload' || nav.type === 'back_forward');
+            const isFromApp = document.referrer.includes('/app/');
+            if (isReload || isFromApp) {
+                document.documentElement.classList.add('skip-preloader');
+            }
+        } catch(e) {}
+    </script>
+    <style>
+        html.skip-preloader #preloader { display: none !important; }
+    </style>
 
     <link rel="stylesheet" href="/src/style.css">
-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/vs2015.min.css">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
@@ -29,15 +58,15 @@
         <div class="h-[140px] relative shrink-0">
             <div id="logo-minimized"
                 class="absolute top-0 left-0 w-[50px] flex justify-center transition-all duration-300 opacity-0 translate-x-8 invisible group-[.is-minimized]:opacity-100 group-[.is-minimized]:translate-x-0 group-[.is-minimized]:visible">
-                <img src="/favicon.svg" alt="Logo" class="h-10 w-auto my-5">
+                <img src="/s-icon.svg" alt="Logo" class="h-9 w-auto my-5">
             </div>
 
             <div id="sidebar-header"
                 class="h-[140px] absolute top-0 left-0 w-[260px] overflow-hidden transition-all duration-300 group-[.is-minimized]:opacity-0 group-[.is-minimized]:invisible group-[.is-minimized]:-translate-x-8">
                 <div class="flex items-center justify-start gap-2.5 mb-1.5">
-                    <img src="/snippets.svg" alt="Logo Snippets" class="h-10 w-auto my-5 mx-3">
+                    <img src="/snippets.svg" alt="Logo Snippets" class="h-9 w-auto my-5 mx-3">
                 </div>
-                <p class="mt-0 pl-3 mb-6 text-sm whitespace-normal">{{ app_subtitle }}</p>
+                <p class="-mt-4 pl-3 mb-6 text-sm whitespace-normal">{{ app_subtitle }}</p>
             </div>
         </div>
 
@@ -104,8 +133,24 @@
                 </svg>
                 <span class="btn-text ml-3 whitespace-nowrap">{{ sidebar_info }}</span>
             </button>
+
+            <a href="/" 
+                class="menu-action-btn bg-bg-menu-vert text-text-secondary border-0 cursor-pointer transition-all duration-300 active:opacity-70 rounded-full h-[50px] px-4 text-base flex items-center justify-start hover:bg-bg-tertiary md:hidden">
+                <svg class="w-6 h-6 fill-current shrink-0">
+                    <use href="/icons.svg#logout"></use>
+                </svg>
+                <span class="ml-3">{{ sidebar_back_site }}</span>
+            </a>
         </div>
     </div>
+
+    <a href="/" id="backToSiteBtn"
+        class="absolute bottom-20 left-6 text-lg bg-bg-menu-vert text-text-secondary border-0 w-10 h-10 rounded-full cursor-pointer z-[1001] transition-all duration-300 active:opacity-70 flex items-center justify-center hover:bg-bg-tertiary max-md:hidden"
+        data-tooltip="{{ tooltip_back_site }}">
+        <svg class="w-6 h-6 fill-current shrink-0 transition-transform duration-300">
+            <use href="/icons.svg#logout"></use>
+        </svg>
+    </a>
 
     <button id="sidebarToggle"
         class="absolute bottom-5 left-6 text-lg bg-bg-menu-vert text-text-secondary border-0 w-10 h-10 rounded-full cursor-pointer z-[1001] transition-all duration-300 active:opacity-70 flex items-center justify-center hover:bg-bg-tertiary max-md:hidden"
@@ -121,7 +166,7 @@
     <div class="flex justify-center items-center gap-2.5 px-5 max-w-[700px] mx-auto">
 
         <button id="mobileMenuToggle"
-            class="hidden bg-bg-tertiary text-text-primary border-0 w-10 h-10 rounded-lg text-lg cursor-pointer max-md:flex items-center justify-center hover:bg-bg-button-hover"
+            class="hidden bg-bg-tertiary text-text-primary border-0 w-9 h-9 rounded-full text-lg cursor-pointer max-md:flex items-center justify-center hover:bg-bg-button-hover duration-300 active:opacity-70"
             data-tooltip="{{ tooltip_menu_mobile }}">
             <svg class="w-6 h-6 fill-current shrink-0">
                 <use href="/icons.svg#menu"></use>
@@ -136,7 +181,7 @@
             </div>
         
             <input type="text" id="searchInput" placeholder="{{ search_placeholder_default }}"
-                class="w-full py-3 pl-11 pr-11 border-2 border-bg-secondary bg-bg-secondary text-text-primary rounded-full text-base transition-colors duration-300 box-border focus:border-border-accent focus:outline-none placeholder:text-text-muted">
+                class="w-full py-2 pl-11 pr-11 border border-bg-secondary bg-bg-secondary text-text-primary rounded-full text-base transition-colors duration-300 box-border focus:border-border-accent focus:outline-none placeholder:text-text-muted">
         
             <button id="clearSearchBtn"
                 class="absolute right-4 text-text-muted hover:text-text-primary hidden transition-colors cursor-pointer border-none bg-transparent p-0 flex items-center justify-center">
