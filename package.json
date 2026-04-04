@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "npm run build:pages && npm run build:sitemap && vite build",
     "preview": "vite preview",
-    "build:pages": "node src/scripts/build-pages.js"
+    "build:pages": "node src/scripts/build-pages.js",
+    "build:sitemap": "node src/scripts/build-sitemap.js"
   },
   "devDependencies": {
     "vite": "^8.0.1"

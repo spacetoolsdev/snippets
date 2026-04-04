@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /app/
+Disallow: /404/
+Disallow: /*.svg$
+
+Sitemap: https://snippets.spacetools.dev/sitemap.xml
