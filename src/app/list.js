@@ -6,9 +6,11 @@ import hljs from 'highlight.js';
 export function renderItems() {
     const resultsList = document.getElementById('resultsList');
     const emptyState = document.getElementById('emptyStatePlaceholder');
+    const backupWarning = document.getElementById('backupWarningPlaceholder'); // Nova constante
     
     resultsList.innerHTML = '';
     emptyState.classList.add('hidden');
+    if (backupWarning) backupWarning.classList.add('hidden'); // Esconde o aviso por padrão
     
     const startIndex = (state.currentPage - 1) * state.itemsPerPage;
     const endIndex = startIndex + state.itemsPerPage;
@@ -17,6 +19,7 @@ export function renderItems() {
     if (itemsToRender.length === 0) {
         if (state.allItems.length === 0) {
             emptyState.classList.remove('hidden');
+            if (backupWarning) backupWarning.classList.remove('hidden'); // Mostra o aviso se não houver itens
             renderPagination(0);
             return;
         } else {

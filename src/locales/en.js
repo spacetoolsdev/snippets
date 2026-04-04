@@ -112,6 +112,8 @@ export default {
     import_error_format: "Invalid file format. Import a valid JSON.",
     import_error_title: "Import error",
     import_error_process: "Error processing the file.",
+    warning_backup_title: "Important: Local Storage",
+    warning_backup_desc: "Snippets saves your data locally in this browser. To avoid losing everything if you clear your browser data, remember to export regular backups in the Settings.",
 
     // Chaves do site -----------------
     lang: 'en',

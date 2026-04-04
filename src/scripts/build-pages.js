@@ -8,7 +8,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const locales = { pt, en };
-const domain = 'https://snippets.dev';
+const domain = 'https://snippets.spacetools.dev';
 
 const pagesDir = path.resolve(__dirname, '../pages');
 const componentsDir = path.resolve(__dirname, '../components');

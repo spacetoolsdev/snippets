@@ -112,6 +112,8 @@ export default {
     import_error_format: "Formato de arquivo inválido. Importe um JSON válido.",
     import_error_title: "Erro na Importação",
     import_error_process: "Erro ao processar o arquivo.",
+    warning_backup_title: "Importante: Armazenamento Local",
+    warning_backup_desc: "O Snippets salva seus dados apenas neste navegador. Para não perder tudo caso você limpe o cache ou os dados do navegador, lembre-se de exportar backups regularmente nas Configurações.",
 
     // Chaves do site -----------------
     lang: 'pt',
