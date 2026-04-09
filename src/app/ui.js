@@ -1,8 +1,6 @@
 import { getText } from '../i18n/index.js';
+import { openModal } from './modals.js';
 
-/**
- * Fecha o menu lateral no telemóvel e restaura o ícone original
- */
 export function closeMobileMenu() {
     const sidebar = document.getElementById('sidebar');
     const overlay = document.getElementById('overlay');
@@ -22,42 +20,59 @@ export function closeMobileMenu() {
     }
 }
 
+export function switchView(viewId) {
+    const views = ['viewList', 'viewAdd', 'viewEdit', 'viewSettings', 'viewStats', 'viewInfo'];
+    
+    views.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+    });
+
+    const target = document.getElementById(viewId);
+    if (target) {
+        target.classList.remove('hidden');
+        target.classList.add('flex');
+    }
+
+    closeMobileMenu();
+    
+    document.getElementById('content-area')?.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 export function initUI() {
     const preloader = document.getElementById('preloader');
     
     if (preloader) {
-        // Se o CSS já escondeu a tela via head script, só removemos do DOM imediatamente
         if (document.documentElement.classList.contains('skip-preloader')) {
             preloader.remove();
         } else {
-            // Se for carregamento fresco, fazemos a animação de saída suave
             setTimeout(() => {
                 preloader.classList.add('opacity-0', 'pointer-events-none');
                 setTimeout(() => preloader.remove(), 500);
-            }, 700);
+            }, 100);
         }
     }
 
     const sidebar = document.getElementById('sidebar');
     const sidebarToggle = document.getElementById('sidebarToggle');
-    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
     const overlay = document.getElementById('overlay');
-    const logoMinimized = document.getElementById('logo-minimized');
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
 
-    // Alternar menu lateral (Desktop)
-    if (sidebarToggle) {
+    if (sidebarToggle && sidebar) {
         sidebarToggle.addEventListener('click', () => {
-            const root = document.documentElement;
-            const isMinimized = root.style.getPropertyValue('--width-sidebar') === '90px';
-            
-            if (isMinimized) {
-                root.style.setProperty('--width-sidebar', '260px');
-                document.querySelectorAll('.btn-text').forEach(el => el.style.display = 'inline');
+            if (sidebar.classList.contains('is-minimized')) {
+                sidebar.classList.remove('w-[var(--width-sidebar-collapsed)]');
+                sidebar.classList.add('w-[var(--width-sidebar)]');
+                sidebar.querySelectorAll('.btn-text').forEach(el => el.style.display = 'block');
                 sidebarToggle.setAttribute('data-tooltip', getText('tooltip_collapse'));
                 sidebar.classList.remove('is-minimized');
             } else {
-                root.style.setProperty('--width-sidebar', '90px');
-                document.querySelectorAll('.btn-text').forEach(el => el.style.display = 'none');
+                sidebar.classList.remove('w-[var(--width-sidebar)]');
+                sidebar.classList.add('w-[var(--width-sidebar-collapsed)]');
+                sidebar.querySelectorAll('.btn-text').forEach(el => el.style.display = 'none');
                 sidebarToggle.setAttribute('data-tooltip', getText('tooltip_expand'));
                 sidebar.classList.add('is-minimized');
             }
@@ -69,7 +84,6 @@ export function initUI() {
         });
     }
 
-    // Abrir/Fechar menu lateral (Mobile)
     if (mobileMenuToggle) {
         mobileMenuToggle.addEventListener('click', () => {
             const isClosing = !sidebar.classList.contains('max-md:-translate-x-full');
@@ -98,4 +112,17 @@ export function initUI() {
             }
         });
     }
+
+    document.getElementById('homeBtn')?.addEventListener('click', () => switchView('viewList'));
+    document.getElementById('favoritesBtn')?.addEventListener('click', () => switchView('viewList'));
+    document.getElementById('tagsBtn')?.addEventListener('click', () => openModal('tagsBalloon'));
+    document.getElementById('addTextBtn')?.addEventListener('click', () => switchView('viewAdd'));
+    document.getElementById('placeholderAddBtn')?.addEventListener('click', () => switchView('viewAdd'));
+    document.getElementById('statsBtn')?.addEventListener('click', () => switchView('viewStats'));
+    document.getElementById('settingsBtn')?.addEventListener('click', () => switchView('viewSettings'));
+    document.getElementById('guideBtn')?.addEventListener('click', () => switchView('viewInfo'));
+
+    document.querySelectorAll('.btn-back-view').forEach(btn => {
+        btn.addEventListener('click', () => switchView('viewList'));
+    });
 }

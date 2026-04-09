@@ -2,6 +2,7 @@ import { state, updateItemInState } from './state.js';
 import { getText } from '../i18n/index.js';
 import { openModal } from './modals.js';
 import hljs from 'highlight.js';
+import { switchView } from './ui.js';
 
 export function renderItems() {
     const resultsList = document.getElementById('resultsList');
@@ -55,25 +56,37 @@ export function renderItems() {
 
         if (item.observation?.trim()) {
             const obsDiv = document.createElement('div');
-            obsDiv.className = 'text-sm text-text-secondary bg-bg-tertiary px-3 py-2 mt-2 mb-2.5 rounded-full flex justify-between items-center gap-2 overflow-hidden';
+            obsDiv.className = 'text-sm text-text-secondary bg-bg-tertiary px-3 py-2 mt-2 mb-2.5 rounded-md flex justify-between items-start gap-2 overflow-hidden transition-all duration-300';
             
             const isLong = item.observation.length > 40;
             
             const obsText = document.createElement('span');
             obsText.textContent = item.observation;
-            obsText.className = 'truncate flex-1 min-w-0';
+            obsText.className = 'truncate flex-1 min-w-0 transition-all duration-300';
             obsDiv.appendChild(obsText);
 
             if (isLong) {
                 const seeMoreBtn = document.createElement('a');
                 seeMoreBtn.href = 'javascript:void(0)';
-                seeMoreBtn.className = 'text-text-secondary text-xs no-underline cursor-pointer hover:text-text-primary shrink-0 whitespace-nowrap';
+                seeMoreBtn.className = 'text-accent text-xs no-underline cursor-pointer hover:opacity-70 shrink-0 whitespace-nowrap mt-0.5 font-bold transition-opacity';
                 seeMoreBtn.textContent = getText('btn_see_more');
-                seeMoreBtn.setAttribute('data-tooltip', getText('tooltip_see_more'));
+                
+                let isExpanded = false;
+                
                 seeMoreBtn.addEventListener('click', () => {
-                    document.getElementById('seeMoreContent').textContent = item.observation;
-                    openModal('seeMoreBalloon');
+                    isExpanded = !isExpanded;
+                    
+                    if (isExpanded) {
+                        obsText.classList.remove('truncate');
+                        obsText.classList.add('whitespace-normal');
+                        seeMoreBtn.textContent = getText('btn_see_less') || 'Ver menos';
+                    } else {
+                        obsText.classList.add('truncate');
+                        obsText.classList.remove('whitespace-normal');
+                        seeMoreBtn.textContent = getText('btn_see_more');
+                    }
                 });
+                
                 obsDiv.appendChild(seeMoreBtn);
             }
             itemInfoDiv.appendChild(obsDiv);
@@ -123,7 +136,7 @@ export function renderItems() {
             document.getElementById('editItemObservation').value = item.observation || '';
             document.getElementById('editTagInput').value = (item.tags || []).join(', ');
             document.getElementById('editItemIsCodeCheckbox').checked = item.isCode || false;
-            openModal('editItemBalloon');
+            switchView('viewEdit');
         });
 
         const copyBtn = document.createElement('button');

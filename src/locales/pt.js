@@ -89,7 +89,7 @@ export default {
     footer_copyright_2: "Todos os direitos reservados.",
     empty_list_search: "Nenhum resultado encontrado.",
     btn_see_more: "Ver mais",
-    tooltip_see_more: "Ver observação",
+    btn_see_less: "Ver menos",
     tooltip_unfavorite: "Desfavoritar",
     tooltip_favorite: "Favoritar",
     btn_edit: "Editar",

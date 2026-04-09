@@ -1,6 +1,7 @@
 import { state, addItemToState, updateItemInState, deleteItemFromState } from './state.js';
 import { filterItems } from './search.js';
 import { closeAllModals } from './modals.js';
+import { switchView } from './ui.js';
 
 export function initForms() {
     const addItemForm = document.getElementById('addItemForm');
@@ -46,7 +47,7 @@ export function initForms() {
         state.isShowingFavorites = false;
         
         filterItems('');
-        closeAllModals();
+        switchView('viewList');
     });
 
     itemInput?.addEventListener('input', () => {
@@ -88,7 +89,7 @@ export function initForms() {
             
             const searchInput = document.getElementById('searchInput');
             filterItems(searchInput?.value || '', state.activeTags, state.isShowingFavorites);
-            closeAllModals();
+            switchView('viewList');
         }
     });
 

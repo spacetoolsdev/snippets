@@ -63,11 +63,11 @@
 
             <div id="sidebar-header"
                 class="h-[140px] absolute top-0 left-0 w-[260px] overflow-hidden transition-all duration-300 group-[.is-minimized]:opacity-0 group-[.is-minimized]:invisible group-[.is-minimized]:-translate-x-8">
-                <div class="flex items-center justify-start gap-2.5 mb-1.5">
+                <div class="flex items-center justify-start gap-2.5 mb-1.5 mt-5 sm:mt-0">
                     <img src="/snippets.svg" alt="Logo Snippets" class="h-9 w-auto my-5 mx-3">
                 </div>
                 <p class="-mt-4 pl-3 mb-6 text-sm whitespace-normal">{{ app_subtitle }}</p>
-            </div>
+                </div>
         </div>
 
         <div class="pb-4 flex flex-col items-stretch gap-2 flex-grow">
@@ -193,26 +193,25 @@
             </div>
         </div>
 
-        <div class="flex flex-row md:flex-col items-center md:items-start justify-center gap-4 md:gap-1 w-full md:w-auto">
-            <div class="flex items-center gap-1.5 md:gap-2 whitespace-nowrap">
-                <input type="checkbox" id="searchContentCheckbox" checked class="accent-accent cursor-pointer">
-                <label for="searchContentCheckbox" class="text-[10px] md:text-[11px] text-text-secondary cursor-pointer">{{ search_opt_text }}</label>
-            </div>
-            <div class="flex items-center gap-1.5 md:gap-2 whitespace-nowrap">
-                <input type="checkbox" id="searchObservationCheckbox" class="accent-accent cursor-pointer">
-                <label for="searchObservationCheckbox" class="text-[10px] md:text-[11px] text-text-secondary cursor-pointer">{{ search_opt_obs }}</label>
-            </div>
-        </div>
+        <div class="flex flex-row md:flex-col items-center md:items-start justify-end md:justify-start gap-4 md:gap-1 w-full md:w-auto">
+    <div class="flex items-center gap-1.5 md:gap-2 whitespace-nowrap">
+        <input type="checkbox" id="searchContentCheckbox" checked class="accent-accent cursor-pointer">
+        <label for="searchContentCheckbox" class="text-[10px] md:text-[11px] text-text-secondary cursor-pointer">{{ search_opt_text }}</label>
+    </div>
+    <div class="flex items-center gap-1.5 md:gap-2 whitespace-nowrap">
+        <input type="checkbox" id="searchObservationCheckbox" class="accent-accent cursor-pointer">
+        <label for="searchObservationCheckbox" class="text-[10px] md:text-[11px] text-text-secondary cursor-pointer">{{ search_opt_obs }}</label>
+    </div>
+</div>
 
     </div>
 </header>
 
 <main id="content-area" 
     class="mt-[90px] md:mt-[72px] h-[calc(100vh-90px)] md:h-[calc(100vh-72px)] overflow-y-auto ml-[var(--width-sidebar)] grow pt-6 px-6 pb-6 w-[calc(100%-var(--width-sidebar))] transition-all duration-300 flex flex-col items-center max-md:ml-0 max-md:w-full">
-    <div class="max-w-[700px] mx-auto p-0 grow w-full">
-
-        <div id="emptyStatePlaceholder"
-            class="hidden bg-bg-elevated rounded-lg p-5 text-left mt-5 transition-colors duration-300">
+    
+    <div id="viewList" class="max-w-[700px] mx-auto p-0 grow w-full flex flex-col">
+        <div id="emptyStatePlaceholder" class="hidden bg-bg-elevated rounded-lg p-5 text-left mt-5 transition-colors duration-300">
             <div class="flex items-start gap-4">
                 <div class="text-text-muted mt-0.5">
                     <svg class="w-10 h-10 fill-current">
@@ -223,15 +222,13 @@
                     <h4 class="m-0 mb-1.5 text-base font-bold text-text-primary">{{ empty_state_title }}</h4>
                     <p class="m-0 mb-4 text-text-secondary text-base">{{ empty_state_desc }}</p>
                     <div class="flex justify-end gap-2.5">
-                        <button id="placeholderAddBtn"
-                            class="bg-bg-tertiary text-text-primary border-0 py-2 px-2 md:px-4 rounded-full cursor-pointer text-sm transition-all duration-300 hover:bg-bg-button-hover active:opacity-70 max-md:w-full flex items-center justify-center gap-1.5 md:gap-2 whitespace-nowrap">
+                        <button id="placeholderAddBtn" class="bg-bg-tertiary text-text-primary border-0 py-2 px-2 md:px-4 rounded-full cursor-pointer text-sm transition-all duration-300 hover:bg-bg-button-hover active:opacity-70 max-md:w-full flex items-center justify-center gap-1.5 md:gap-2 whitespace-nowrap">
                             <svg class="w-6 h-6 fill-current shrink-0">
                                 <use href="/icons.svg#edit_note"></use>
                             </svg>
                             <span>{{ btn_new_text }}</span>
                         </button>
-                        <button id="placeholderImportBtn"
-                            class="bg-bg-tertiary text-text-primary border-0 py-2 px-2 md:px-4 rounded-full cursor-pointer text-sm transition-all duration-300 hover:bg-bg-button-hover active:opacity-70 max-md:w-full flex items-center justify-center gap-1.5 md:gap-2 whitespace-nowrap">
+                        <button id="placeholderImportBtn" class="bg-bg-tertiary text-text-primary border-0 py-2 px-2 md:px-4 rounded-full cursor-pointer text-sm transition-all duration-300 hover:bg-bg-button-hover active:opacity-70 max-md:w-full flex items-center justify-center gap-1.5 md:gap-2 whitespace-nowrap">
                             <svg class="w-6 h-6 fill-current shrink-0">
                                 <use href="/icons.svg#upload_file"></use>
                             </svg>
@@ -242,8 +239,7 @@
             </div>
         </div>
 
-        <div id="backupWarningPlaceholder"
-            class="hidden bg-bg-elevated rounded-lg p-5 text-left mt-4 transition-colors duration-300">
+        <div id="backupWarningPlaceholder" class="hidden bg-bg-elevated rounded-lg p-5 text-left mt-4 transition-colors duration-300">
             <div class="flex items-start gap-3">
                 <div class="text-accent mt-0.5">
                     <svg class="w-8 h-8 fill-current shrink-0">
@@ -259,100 +255,171 @@
 
         <ul id="resultsList" class="list-none p-0"></ul>
         <div id="paginationContainer" class="flex justify-center items-center gap-2.5 my-5"></div>
-
     </div>
 
-    <footer class="text-center mt-5 pb-10 md:pb-4 text-sm text-text-muted shrink-0 w-full">
+    <div id="viewAdd" class="hidden max-w-[700px] mx-auto p-0 grow w-full flex-col">
+        <div class="flex items-center gap-4 mb-6">
+            <button class="btn-back-view bg-bg-tertiary text-text-primary border-none w-10 h-10 rounded-full cursor-pointer flex items-center justify-center hover:bg-bg-button-hover active:opacity-70 shrink-0">
+                <svg class="w-6 h-6 fill-current"><use href="/icons.svg#arrow_back"></use></svg>
+            </button>
+            <h3 class="m-0 text-text-primary text-xl font-bold">{{ modal_add_title }}</h3>
+        </div>
+        <div class="bg-bg-elevated rounded-xl p-5 md:p-6 shadow-sm">
+            <form id="addItemForm" class="flex flex-col">
+                <div class="mb-4">
+                    <label for="itemInput" class="block mb-1.5 text-sm">{{ form_text_code }}</label>
+                    <textarea id="itemInput" rows="4" placeholder="{{ form_placeholder_text }}" class="w-full p-3 border-2 border-bg-tertiary bg-bg-tertiary text-text-primary rounded-lg text-base font-inherit resize-none focus:border-border-accent focus:outline-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"></textarea>
+                </div>
+                <div class="flex items-center gap-2 mb-4 -mt-1.5">
+                    <input type="checkbox" id="itemIsCodeCheckbox" class="accent-accent cursor-pointer">
+                    <label for="itemIsCodeCheckbox" class="text-text-secondary text-sm cursor-pointer mb-0">{{ form_enable_highlight }}</label>
+                </div>
+                <div class="mb-4">
+                    <label for="itemObservation" class="block mb-1.5 text-sm">{{ form_observations_optional }}</label>
+                    <input type="text" id="itemObservation" placeholder="{{ form_placeholder_observation }}" class="w-full p-3 border-2 border-bg-tertiary bg-bg-tertiary text-text-primary rounded-lg text-base font-inherit focus:border-border-accent focus:outline-none">
+                </div>
+                <div class="mb-4 relative">
+                    <label for="tagInput" class="block mb-1.5 text-sm">{{ form_tags }}</label>
+                    <input type="text" id="tagInput" placeholder="{{ form_placeholder_tags }}" autocomplete="off" class="w-full p-3 border-2 border-bg-tertiary bg-bg-tertiary text-text-primary rounded-lg text-base font-inherit focus:border-border-accent focus:outline-none">
+                    <div id="autocompleteContainer" class="absolute w-full bg-bg-elevated border border-border-primary rounded-lg shadow-lg z-10 hidden max-h-[150px] overflow-y-auto mt-1"></div>
+                </div>
+                <button type="submit" class="w-full bg-bg-tertiary text-text-primary border-none p-3 rounded-full cursor-pointer text-base font-bold transition-colors hover:bg-bg-button-hover active:opacity-70">{{ btn_add }}</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="viewEdit" class="hidden max-w-[700px] mx-auto p-0 grow w-full flex-col">
+        <div class="flex items-center gap-4 mb-6">
+            <button class="btn-back-view bg-bg-tertiary text-text-primary border-none w-10 h-10 rounded-full cursor-pointer flex items-center justify-center hover:bg-bg-button-hover active:opacity-70 shrink-0">
+                <svg class="w-6 h-6 fill-current"><use href="/icons.svg#arrow_back"></use></svg>
+            </button>
+            <h3 class="m-0 text-text-primary text-xl font-bold">{{ modal_edit_title }}</h3>
+        </div>
+        <div class="bg-bg-elevated rounded-xl p-5 md:p-6 shadow-sm">
+            <form id="editItemForm" class="flex flex-col">
+                <input type="hidden" id="editItemIndex">
+                <div class="mb-4">
+                    <label for="editItemInput" class="block mb-1.5 text-sm">{{ form_text_code }}</label>
+                    <textarea id="editItemInput" rows="4" class="w-full p-3 border-2 border-bg-tertiary bg-bg-tertiary text-text-primary rounded-lg text-base font-inherit resize-none focus:border-border-accent focus:outline-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"></textarea>
+                </div>
+                <div class="flex items-center gap-2 mb-4 -mt-1.5">
+                    <input type="checkbox" id="editItemIsCodeCheckbox" class="accent-accent cursor-pointer">
+                    <label for="editItemIsCodeCheckbox" class="text-text-secondary text-sm cursor-pointer mb-0">{{ form_enable_highlight }}</label>
+                </div>
+                <div class="mb-4">
+                    <label for="editItemObservation" class="block mb-1.5 text-sm">{{ form_observations }}</label>
+                    <input type="text" id="editItemObservation" placeholder="{{ form_placeholder_observation }}" class="w-full p-3 border-2 border-bg-tertiary bg-bg-tertiary text-text-primary rounded-lg text-base font-inherit focus:border-border-accent focus:outline-none">
+                </div>
+                <div class="mb-4 relative">
+                    <label for="editTagInput" class="block mb-1.5 text-sm">{{ form_tags }}</label>
+                    <input type="text" id="editTagInput" placeholder="{{ form_placeholder_tags }}" autocomplete="off" class="w-full p-3 border-2 border-bg-tertiary bg-bg-tertiary text-text-primary rounded-lg text-base font-inherit focus:border-border-accent focus:outline-none">
+                    <div id="editAutocompleteContainer" class="absolute w-full bg-bg-elevated border border-border-primary rounded-lg shadow-lg z-10 hidden max-h-[150px] overflow-y-auto mt-1"></div>
+                </div>
+                <button type="submit" class="w-full bg-bg-tertiary text-text-primary border-none p-3 rounded-full cursor-pointer text-base font-bold transition-colors hover:bg-bg-button-hover active:opacity-70">{{ btn_save_changes }}</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="viewSettings" class="hidden max-w-[700px] mx-auto p-0 grow w-full flex-col">
+        <div class="flex items-center gap-4 mb-6">
+            <button class="btn-back-view bg-bg-tertiary text-text-primary border-none w-10 h-10 rounded-full cursor-pointer flex items-center justify-center hover:bg-bg-button-hover active:opacity-70 shrink-0">
+                <svg class="w-6 h-6 fill-current"><use href="/icons.svg#arrow_back"></use></svg>
+            </button>
+            <h3 class="m-0 text-text-primary text-xl font-bold">{{ modal_settings_title }}</h3>
+        </div>
+        <div class="flex flex-col gap-4">
+            <div class="bg-bg-secondary rounded-lg p-5">
+                <h4 class="m-0 mb-1.5 text-text-primary">{{ modal_settings_lang_title }}</h4>
+                <p class="text-sm text-text-secondary m-0 mb-4">{{ modal_settings_lang_desc }}</p>
+                <div class="flex gap-2 md:gap-2.5 justify-end w-full">
+                    <button id="langPtBtn" class="bg-bg-tertiary text-text-primary border-none py-2 md:py-3 px-3 md:px-4 rounded-full cursor-pointer text-sm md:text-base font-bold transition-colors hover:bg-bg-button-hover active:opacity-70 max-md:flex-1 whitespace-nowrap">{{ btn_portuguese }}</button>
+                    <button id="langEnBtn" class="bg-bg-tertiary text-text-primary border-none py-2 md:py-3 px-3 md:px-4 rounded-full cursor-pointer text-sm md:text-base font-bold transition-colors hover:bg-bg-button-hover active:opacity-70 max-md:flex-1 whitespace-nowrap">{{ btn_english }}</button>
+                </div>
+            </div>
+            <div class="bg-bg-secondary rounded-lg p-5">
+                <h4 class="m-0 mb-1.5 text-text-primary">{{ modal_settings_backup_title }}</h4>
+                <p class="text-sm text-text-secondary m-0 mb-4">{{ modal_settings_backup_desc }}</p>
+                <div class="flex flex-col sm:flex-row gap-2 md:gap-2.5 w-full">
+                    <button id="exportBtn"
+                        class="bg-bg-tertiary text-text-primary border-none py-2 md:py-3 px-3 md:px-4 rounded-full cursor-pointer text-sm md:text-base font-bold transition-all duration-200 hover:bg-bg-button-hover active:opacity-70 flex items-center justify-center gap-1.5 md:gap-2 w-full whitespace-nowrap">
+                        <svg class="w-5 h-5 md:w-6 md:h-6 fill-current shrink-0">
+                            <use href="/icons.svg#file_save"></use>
+                        </svg>
+                        <span>{{ btn_backup }}</span>
+                    </button>
+                
+                    <button id="importBtn"
+                        class="bg-bg-tertiary text-text-primary border-none py-2 md:py-3 px-3 md:px-4 rounded-full cursor-pointer text-sm md:text-base font-bold transition-all duration-200 hover:bg-bg-button-hover active:opacity-70 flex items-center justify-center gap-1.5 md:gap-2 w-full whitespace-nowrap">
+                        <svg class="w-5 h-5 md:w-6 md:h-6 fill-current shrink-0">
+                            <use href="/icons.svg#upload_file"></use>
+                        </svg>
+                        <span>{{ btn_import }}</span>
+                    </button>
+                </div>
+                </div>
+            <div class="bg-bg-secondary rounded-lg p-5">
+                <h4 class="m-0 mb-1.5 text-text-primary">{{ modal_settings_danger_title }}</h4>
+                <p class="text-sm text-text-secondary m-0 mb-4">{{ modal_settings_danger_desc }}</p>
+                <div class="flex gap-2 md:gap-2.5 justify-end w-full">
+                    <button id="triggerClearAllBtn" class="bg-bg-tertiary text-text-primary border-none py-2 md:py-3 px-3 md:px-4 rounded-full cursor-pointer text-sm md:text-base font-bold transition-all duration-200 hover:bg-danger active:opacity-70 flex items-center justify-center gap-1.5 md:gap-2 max-md:w-full whitespace-nowrap">
+                        <svg class="w-5 h-5 md:w-6 md:h-6 fill-current shrink-0"><use href="/icons.svg#delete"></use></svg>
+                        <span>{{ btn_clear_all }}</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="viewStats" class="hidden max-w-[700px] mx-auto p-0 grow w-full flex-col">
+        <div class="flex items-center gap-4 mb-6">
+            <button class="btn-back-view bg-bg-tertiary text-text-primary border-none w-10 h-10 rounded-full cursor-pointer flex items-center justify-center hover:bg-bg-button-hover active:opacity-70 shrink-0">
+                <svg class="w-6 h-6 fill-current"><use href="/icons.svg#arrow_back"></use></svg>
+            </button>
+            <h3 class="m-0 text-text-primary text-xl font-bold">{{ modal_stats_title }}</h3>
+        </div>
+        <div class="bg-bg-elevated rounded-xl p-5 md:p-6 shadow-sm">
+            <p class="m-0 mb-6 text-base text-text-secondary">{{ modal_stats_desc }}</p>
+            <div id="statsContent"></div>
+        </div>
+    </div>
+
+    <div id="viewInfo" class="hidden max-w-[700px] mx-auto p-0 grow w-full flex-col">
+        <div class="flex items-center gap-4 mb-6">
+            <button class="btn-back-view bg-bg-tertiary text-text-primary border-none w-10 h-10 rounded-full cursor-pointer flex items-center justify-center hover:bg-bg-button-hover active:opacity-70 shrink-0">
+                <svg class="w-6 h-6 fill-current"><use href="/icons.svg#arrow_back"></use></svg>
+            </button>
+            <h3 class="m-0 text-text-primary text-xl font-bold">{{ modal_info_title }}</h3>
+        </div>
+        <div class="bg-bg-elevated rounded-xl p-5 md:p-6 shadow-sm">
+            <h4 class="mt-0 mb-1.5 text-accent">{{ info_about_title }}</h4>
+            <p class="text-sm leading-relaxed text-text-secondary">{{ info_about_desc }}</p>
+            <h4 class="mt-6 mb-1.5 text-accent">{{ info_storage_title }}</h4>
+            <p class="text-sm leading-relaxed text-text-secondary">{{ info_storage_desc_1 }}</p>
+            <p class="text-sm leading-relaxed text-text-secondary">{{ info_storage_desc_2 }}</p>
+            <h4 class="mt-6 mb-1.5 text-accent">{{ info_tip_title }}</h4>
+            <p class="text-sm leading-relaxed text-text-secondary">{{ info_tip_desc }}</p>
+            <h4 class="mt-6 mb-1.5 text-accent">{{ info_features_title }}</h4>
+            <div class="space-y-2 text-text-secondary">
+                <p class="text-sm leading-relaxed m-0">{{ info_feature_1 }}</p>
+                <p class="text-sm leading-relaxed m-0">{{ info_feature_2 }}</p>
+                <p class="text-sm leading-relaxed m-0">{{ info_feature_3 }}</p>
+                <p class="text-sm leading-relaxed m-0">{{ info_feature_4 }}</p>
+                <p class="text-sm leading-relaxed m-0">{{ info_feature_5 }}</p>
+                <p class="text-sm leading-relaxed m-0">{{ info_feature_6 }}</p>
+                <p class="text-sm leading-relaxed m-0">{{ info_feature_7 }}</p>
+                <p class="text-sm leading-relaxed m-0">{{ info_feature_8 }}</p>
+                <p class="text-sm leading-relaxed m-0">{{ info_feature_9 }}</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center mt-10 pb-10 md:pb-4 text-sm text-text-muted shrink-0 w-full">
         <p>
-            <span>{{ footer_copyright }}</span>
-            <br>
+            <span>{{ footer_copyright }}</span><br>
             <span>{{ footer_copyright_2 }}</span>
         </p>
     </footer>
 </main>
-
-<div id="addItemBalloon"
-    class="modal fixed top-1/2 max-md:top-32 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] max-h-[90vh] max-md:max-h-[calc(100vh-120px)] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 overflow-hidden">
-    <div class="flex justify-between items-center p-5 pb-4 shrink-0">
-        <h3 class="m-0 text-text-primary text-xl font-bold">{{ modal_add_title }}</h3>
-        <button
-            class="close-btn bg-transparent border-none text-text-primary cursor-pointer flex items-center justify-center hover:text-accent duration-300 active:opacity-70">
-            <svg class="w-6 h-6 fill-current">
-                <use href="/icons.svg#close"></use>
-            </svg>
-        </button>
-    </div>
-    <form id="addItemForm" class="overflow-y-auto grow p-5 pt-0">
-        <div class="mb-4">
-            <label for="itemInput" class="block mb-1.5 text-sm">{{ form_text_code }}</label>
-            <textarea id="itemInput" rows="4" placeholder="{{ form_placeholder_text }}"
-                class="w-full p-3 border-2 border-bg-tertiary bg-bg-tertiary text-text-primary rounded-lg text-base font-inherit resize-none focus:border-border-accent focus:outline-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"></textarea>
-        </div>
-        <div class="flex items-center gap-2 mb-4 -mt-1.5">
-            <input type="checkbox" id="itemIsCodeCheckbox" class="accent-accent cursor-pointer">
-            <label for="itemIsCodeCheckbox" class="text-text-secondary text-sm cursor-pointer mb-0">{{
-                form_enable_highlight }}</label>
-        </div>
-        <div class="mb-4">
-            <label for="itemObservation" class="block mb-1.5 text-sm">{{ form_observations_optional }}</label>
-            <input type="text" id="itemObservation" placeholder="{{ form_placeholder_observation }}"
-                class="w-full p-3 border-2 border-bg-tertiary bg-bg-tertiary text-text-primary rounded-lg text-base font-inherit focus:border-border-accent focus:outline-none">
-        </div>
-        <div class="mb-4 relative">
-            <label for="tagInput" class="block mb-1.5 text-sm">{{ form_tags }}</label>
-            <input type="text" id="tagInput" placeholder="{{ form_placeholder_tags }}" autocomplete="off"
-                class="w-full p-3 border-2 border-bg-tertiary bg-bg-tertiary text-text-primary rounded-lg text-base font-inherit focus:border-border-accent focus:outline-none">
-            <div id="autocompleteContainer"
-                class="absolute w-full bg-bg-elevated border border-border-primary rounded-lg shadow-lg z-10 hidden max-h-[150px] overflow-y-auto mt-1">
-            </div>
-        </div>
-        <button type="submit"
-            class="w-full bg-bg-tertiary text-text-primary border-none p-3 rounded-full cursor-pointer text-base font-bold transition-colors hover:bg-bg-button-hover active:opacity-70">{{
-            btn_add }}</button>
-    </form>
-</div>
-
-<div id="editItemBalloon"
-    class="modal fixed top-1/2 max-md:top-32 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] max-h-[90vh] max-md:max-h-[calc(100vh-120px)] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 overflow-hidden">
-    <div class="flex justify-between items-center p-5 pb-4 shrink-0">
-        <h3 class="m-0 text-text-primary text-xl font-bold">{{ modal_edit_title }}</h3>
-        <button
-            class="close-btn bg-transparent border-none text-text-primary cursor-pointer flex items-center justify-center hover:text-accent duration-300 active:opacity-70">
-            <svg class="w-6 h-6 fill-current">
-                <use href="/icons.svg#close"></use>
-            </svg>
-        </button>
-    </div>
-    <form id="editItemForm" class="overflow-y-auto grow p-5 pt-0">
-        <input type="hidden" id="editItemIndex">
-        <div class="mb-4">
-            <label for="editItemInput" class="block mb-1.5 text-sm">{{ form_text_code }}</label>
-            <textarea id="editItemInput" rows="4"
-                class="w-full p-3 border-2 border-bg-tertiary bg-bg-tertiary text-text-primary rounded-lg text-base font-inherit resize-none focus:border-border-accent focus:outline-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"></textarea>
-        </div>
-        <div class="flex items-center gap-2 mb-4 -mt-1.5">
-            <input type="checkbox" id="editItemIsCodeCheckbox" class="accent-accent cursor-pointer">
-            <label for="editItemIsCodeCheckbox" class="text-text-secondary text-sm cursor-pointer mb-0">{{
-                form_enable_highlight }}</label>
-        </div>
-        <div class="mb-4">
-            <label for="editItemObservation" class="block mb-1.5 text-sm">{{ form_observations }}</label>
-            <input type="text" id="editItemObservation" placeholder="{{ form_placeholder_observation }}"
-                class="w-full p-3 border-2 border-bg-tertiary bg-bg-tertiary text-text-primary rounded-lg text-base font-inherit focus:border-border-accent focus:outline-none">
-        </div>
-        <div class="mb-4 relative">
-            <label for="editTagInput" class="block mb-1.5 text-sm">{{ form_tags }}</label>
-            <input type="text" id="editTagInput" placeholder="{{ form_placeholder_tags }}" autocomplete="off"
-                class="w-full p-3 border-2 border-bg-tertiary bg-bg-tertiary text-text-primary rounded-lg text-base font-inherit focus:border-border-accent focus:outline-none">
-            <div id="editAutocompleteContainer"
-                class="absolute w-full bg-bg-elevated border border-border-primary rounded-lg shadow-lg z-10 hidden max-h-[150px] overflow-y-auto mt-1">
-            </div>
-        </div>
-        <button type="submit"
-            class="w-full bg-bg-tertiary text-text-primary border-none p-3 rounded-full cursor-pointer text-base font-bold transition-colors hover:bg-bg-button-hover active:opacity-70">{{
-            btn_save_changes }}</button>
-    </form>
-</div>
 
 <div id="confirmationBalloon"
     class="modal max-md:absolute md:fixed top-1/2 max-md:top-32 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] md:max-h-[90vh] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 overflow-hidden max-md:mb-24">
@@ -378,22 +445,6 @@
     </div>
 </div>
 
-<div id="seeMoreBalloon"
-    class="modal fixed top-1/2 max-md:top-32 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] max-h-[90vh] max-md:max-h-[calc(100vh-120px)] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 overflow-hidden">
-    <div class="flex justify-between items-center p-5 pb-4 shrink-0">
-        <h3 class="m-0 text-text-primary text-xl font-bold">{{ modal_see_more_title }}</h3>
-        <button
-            class="close-btn bg-transparent border-none text-text-primary cursor-pointer flex items-center justify-center hover:text-accent duration-300 active:opacity-70">
-            <svg class="w-6 h-6 fill-current">
-                <use href="/icons.svg#close"></use>
-            </svg>
-        </button>
-    </div>
-    <div id="seeMoreContent"
-        class="bg-bg-tertiary rounded-lg p-4 mx-5 mb-5 overflow-y-auto max-h-[50vh] whitespace-pre-wrap text-base">
-    </div>
-</div>
-
 <div id="tagsBalloon"
     class="modal fixed top-1/2 max-md:top-32 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] max-h-[90vh] max-md:max-h-[calc(100vh-120px)] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 overflow-hidden">
     <div class="flex justify-between items-center p-5 pb-4 shrink-0">
@@ -406,73 +457,6 @@
         </button>
     </div>
     <ul id="tagsList" class="list-none p-5 pt-0 flex flex-wrap gap-2 justify-center overflow-y-auto"></ul>
-</div>
-
-<div id="settingsBalloon"
-    class="modal fixed top-1/2 max-md:top-32 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] max-h-[90vh] max-md:max-h-[calc(100vh-120px)] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 overflow-hidden">
-    <div class="flex justify-between items-center p-5 pb-4 shrink-0">
-        <h3 class="m-0 text-text-primary text-xl font-bold">{{ modal_settings_title }}</h3>
-        <button
-            class="close-btn bg-transparent border-none text-text-primary cursor-pointer flex items-center justify-center hover:text-accent duration-300 active:opacity-70 shrink-0">
-            <svg class="w-6 h-6 fill-current">
-                <use href="/icons.svg#close"></use>
-            </svg>
-        </button>
-    </div>
-    <div class="flex flex-col gap-4 overflow-y-auto grow p-5 pt-0">
-        
-        <div class="bg-bg-secondary rounded-lg p-4">
-            <h4 class="m-0 mb-1.5 text-text-primary">{{ modal_settings_lang_title }}</h4>
-            <p class="text-sm text-text-secondary m-0 mb-4">{{ modal_settings_lang_desc }}</p>
-            <div class="flex gap-2 md:gap-2.5 justify-end w-full">
-                <button id="langPtBtn"
-                    class="bg-bg-tertiary text-text-primary border-none py-2 md:py-3 px-3 md:px-4 rounded-full cursor-pointer text-sm md:text-base font-bold transition-colors hover:bg-bg-button-hover active:opacity-70 max-md:flex-1 whitespace-nowrap">{{
-                    btn_portuguese }}</button>
-                <button id="langEnBtn"
-                    class="bg-bg-tertiary text-text-primary border-none py-2 md:py-3 px-3 md:px-4 rounded-full cursor-pointer text-sm md:text-base font-bold transition-colors hover:bg-bg-button-hover active:opacity-70 max-md:flex-1 whitespace-nowrap">{{
-                    btn_english }}</button>
-            </div>
-        </div>
-
-        <div class="bg-bg-secondary rounded-lg p-4">
-            <h4 class="m-0 mb-1.5 text-text-primary">{{ modal_settings_backup_title }}</h4>
-            <p class="text-sm text-text-secondary m-0 mb-4">{{ modal_settings_backup_desc }}</p>
-
-            <div class="flex flex-col gap-2 md:gap-2.5 w-full">
-                <button id="exportBtn"
-                    class="bg-bg-tertiary text-text-primary border-none py-2 md:py-3 px-3 md:px-4 rounded-full cursor-pointer text-sm md:text-base font-bold transition-all duration-200 hover:bg-bg-button-hover active:opacity-70 flex items-center justify-center gap-1.5 md:gap-2 w-full whitespace-nowrap">
-                    <svg class="w-5 h-5 md:w-6 md:h-6 fill-current shrink-0">
-                        <use href="/icons.svg#file_save"></use>
-                    </svg>
-                    <span>{{ btn_backup }}</span>
-                </button>
-            
-                <button id="importBtn"
-                    class="bg-bg-tertiary text-text-primary border-none py-2 md:py-3 px-3 md:px-4 rounded-full cursor-pointer text-sm md:text-base font-bold transition-all duration-200 hover:bg-bg-button-hover active:opacity-70 flex items-center justify-center gap-1.5 md:gap-2 w-full whitespace-nowrap">
-                    <svg class="w-5 h-5 md:w-6 md:h-6 fill-current shrink-0">
-                        <use href="/icons.svg#upload_file"></use>
-                    </svg>
-                    <span>{{ btn_import }}</span>
-                </button>
-            </div>
-
-        </div>
-
-        <div class="bg-bg-secondary rounded-lg p-4">
-            <h4 class="m-0 mb-1.5 text-text-primary">{{ modal_settings_danger_title }}</h4>
-            <p class="text-sm text-text-secondary m-0 mb-4">{{ modal_settings_danger_desc }}</p>
-            <div class="flex gap-2 md:gap-2.5 justify-end w-full">
-                <button id="triggerClearAllBtn"
-                    class="bg-bg-tertiary text-text-primary border-none py-2 md:py-3 px-3 md:px-4 rounded-full cursor-pointer text-sm md:text-base font-bold transition-all duration-200 hover:bg-danger active:opacity-70 flex items-center justify-center gap-1.5 md:gap-2 max-md:w-full whitespace-nowrap">
-                    <svg class="w-5 h-5 md:w-6 md:h-6 fill-current shrink-0">
-                        <use href="/icons.svg#delete"></use>
-                    </svg>
-                    <span>{{ btn_clear_all }}</span>
-                </button>
-            </div>
-        </div>
-
-    </div>
 </div>
 
 <div id="clearAllBalloon"
@@ -496,57 +480,6 @@
         <button
             class="close-btn bg-bg-tertiary text-text-primary border-none py-3 px-4 rounded-full font-bold cursor-pointer transition-colors hover:bg-bg-button-hover active:opacity-70">{{
             btn_no }}</button>
-    </div>
-</div>
-
-<div id="statsBalloon"
-    class="modal fixed top-1/2 max-md:top-32 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] max-h-[90vh] max-md:max-h-[calc(100vh-120px)] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 overflow-hidden">
-    <div class="flex justify-between items-center p-5 pb-4 shrink-0">
-        <h3 class="m-0 text-text-primary text-xl font-bold">{{ modal_stats_title }}</h3>
-        <button
-            class="close-btn bg-transparent border-none text-text-primary cursor-pointer flex items-center justify-center hover:text-accent duration-300 active:opacity-70">
-            <svg class="w-6 h-6 fill-current">
-                <use href="/icons.svg#close"></use>
-            </svg>
-        </button>
-    </div>
-    <div class="overflow-y-auto p-0 grow">
-        <p class="m-0 mb-4 px-5 text-base">{{ modal_stats_desc }}</p>
-        <div id="statsContent" class="px-5 mb-5"></div>
-    </div>
-</div>
-
-<div id="guideBalloon"
-    class="modal fixed top-1/2 max-md:top-32 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] max-h-[90vh] max-md:max-h-[calc(100vh-120px)] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 overflow-hidden">
-    <div class="flex justify-between items-center p-5 pb-4 shrink-0">
-        <h3 class="m-0 text-text-primary text-xl font-bold">{{ modal_info_title }}</h3>
-        <button
-            class="close-btn bg-transparent border-none text-text-primary cursor-pointer flex items-center justify-center hover:text-accent duration-300 active:opacity-70">
-            <svg class="w-6 h-6 fill-current">
-                <use href="/icons.svg#close"></use>
-            </svg>
-        </button>
-    </div>
-    <div class="overflow-y-auto p-0 grow">
-        <div class="px-5 mb-5">
-            <h4 class="mt-4 mb-1.5 text-accent">{{ info_about_title }}</h4>
-            <p class="text-sm leading-relaxed">{{ info_about_desc }}</p>
-            <h4 class="mt-4 mb-1.5 text-accent">{{ info_storage_title }}</h4>
-            <p class="text-sm leading-relaxed">{{ info_storage_desc_1 }}</p>
-            <p class="text-sm leading-relaxed">{{ info_storage_desc_2 }}</p>
-            <h4 class="mt-4 mb-1.5 text-accent">{{ info_tip_title }}</h4>
-            <p class="text-sm leading-relaxed">{{ info_tip_desc }}</p>
-            <h4 class="mt-4 mb-1.5 text-accent">{{ info_features_title }}</h4>
-            <p class="text-sm leading-relaxed">{{ info_feature_1 }}</p>
-            <p class="text-sm leading-relaxed">{{ info_feature_2 }}</p>
-            <p class="text-sm leading-relaxed">{{ info_feature_3 }}</p>
-            <p class="text-sm leading-relaxed">{{ info_feature_4 }}</p>
-            <p class="text-sm leading-relaxed">{{ info_feature_5 }}</p>
-            <p class="text-sm leading-relaxed">{{ info_feature_6 }}</p>
-            <p class="text-sm leading-relaxed">{{ info_feature_7 }}</p>
-            <p class="text-sm leading-relaxed">{{ info_feature_8 }}</p>
-            <p class="text-sm leading-relaxed">{{ info_feature_9 }}</p>
-        </div>
     </div>
 </div>
 

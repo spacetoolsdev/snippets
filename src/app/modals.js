@@ -25,8 +25,6 @@ export function openModal(modalId) {
         
         overlay.classList.remove('opacity-0', 'pointer-events-none');
         overlay.classList.add('opacity-100', 'pointer-events-auto');
-        
-        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 }
 
@@ -35,10 +33,7 @@ export function initModals() {
         btn.addEventListener('click', closeAllModals);
     });
 
-    document.getElementById('addTextBtn')?.addEventListener('click', () => openModal('addItemBalloon'));
-    document.getElementById('placeholderAddBtn')?.addEventListener('click', () => openModal('addItemBalloon'));
-    document.getElementById('settingsBtn')?.addEventListener('click', () => openModal('settingsBalloon'));
-    document.getElementById('guideBtn')?.addEventListener('click', () => openModal('guideBalloon'));
+    // Mantemos apenas a chamada para o modal pequeno de apagar tudo
     document.getElementById('triggerClearAllBtn')?.addEventListener('click', () => openModal('clearAllBalloon'));
 
     const overlay = document.getElementById('overlay');
