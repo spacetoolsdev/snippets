@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="[color-scheme:dark]">
 
 <head>
     <meta charset="UTF-8">
@@ -162,8 +162,8 @@
 </aside>
 
 <header id="search-header"
-    class="fixed top-0 left-[var(--width-sidebar)] w-[calc(100%-var(--width-sidebar))] bg-bg-primary z-[900] py-1.5 md:py-2.5 border-b border-border-divider transition-all duration-300 max-md:left-0 max-md:w-full max-md:z-[1001]">
-    <div class="flex flex-col md:flex-row justify-center items-center gap-1.5 md:gap-2.5 px-3 md:px-5 max-w-[700px] mx-auto w-full">
+    class="fixed h-[90px] md:h-[72px] top-0 left-[var(--width-sidebar)] w-[calc(100%-var(--width-sidebar))] bg-bg-primary z-[900] border-b border-border-divider transition-all duration-300 max-md:left-0 max-md:w-full max-md:z-[1001]">
+    <div class="h-full flex flex-col md:flex-row justify-center items-center gap-1.5 md:gap-2.5 px-3 md:px-5 max-w-[700px] mx-auto w-full">
 
         <div class="flex items-center gap-2 md:gap-2.5 w-full">
             <button id="mobileMenuToggle"
@@ -207,8 +207,8 @@
     </div>
 </header>
 
-<main id="content-area"
-    class="ml-[var(--width-sidebar)] grow pt-28 px-6 pb-6 w-[calc(100%-var(--width-sidebar))] h-screen overflow-y-auto transition-all duration-300 flex flex-col items-center max-md:ml-0 max-md:w-full">
+<main id="content-area" 
+    class="mt-[90px] md:mt-[72px] h-[calc(100vh-90px)] md:h-[calc(100vh-72px)] overflow-y-auto ml-[var(--width-sidebar)] grow pt-6 px-6 pb-6 w-[calc(100%-var(--width-sidebar))] transition-all duration-300 flex flex-col items-center max-md:ml-0 max-md:w-full">
     <div class="max-w-[700px] mx-auto p-0 grow w-full">
 
         <div id="emptyStatePlaceholder"
@@ -262,7 +262,7 @@
 
     </div>
 
-    <footer class="text-center mt-5 pb-8 md:pb-4 text-sm text-text-muted shrink-0 w-full">
+    <footer class="text-center mt-5 pb-10 md:pb-4 text-sm text-text-muted shrink-0 w-full">
         <p>
             <span>{{ footer_copyright }}</span>
             <br>
@@ -272,7 +272,7 @@
 </main>
 
 <div id="addItemBalloon"
-    class="modal max-md:absolute md:fixed top-1/2 max-md:top-24 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] md:max-h-[90vh] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 md:overflow-hidden max-md:mb-24">
+    class="modal fixed top-1/2 max-md:top-32 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] max-h-[90vh] max-md:max-h-[calc(100vh-120px)] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 overflow-hidden">
     <div class="flex justify-between items-center p-5 pb-4 shrink-0">
         <h3 class="m-0 text-text-primary text-xl font-bold">{{ modal_add_title }}</h3>
         <button
@@ -286,7 +286,7 @@
         <div class="mb-4">
             <label for="itemInput" class="block mb-1.5 text-sm">{{ form_text_code }}</label>
             <textarea id="itemInput" rows="4" placeholder="{{ form_placeholder_text }}"
-                class="w-full p-3 border-2 border-bg-tertiary bg-bg-tertiary text-text-primary rounded-lg text-base font-inherit resize-none focus:border-border-accent focus:outline-none [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-text-muted [&::-webkit-scrollbar-thumb]:rounded"></textarea>
+                class="w-full p-3 border-2 border-bg-tertiary bg-bg-tertiary text-text-primary rounded-lg text-base font-inherit resize-none focus:border-border-accent focus:outline-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"></textarea>
         </div>
         <div class="flex items-center gap-2 mb-4 -mt-1.5">
             <input type="checkbox" id="itemIsCodeCheckbox" class="accent-accent cursor-pointer">
@@ -295,8 +295,8 @@
         </div>
         <div class="mb-4">
             <label for="itemObservation" class="block mb-1.5 text-sm">{{ form_observations_optional }}</label>
-            <textarea id="itemObservation" rows="2" placeholder="{{ form_placeholder_observation }}"
-                class="w-full p-3 border-2 border-bg-tertiary bg-bg-tertiary text-text-primary rounded-lg text-base font-inherit resize-none focus:border-border-accent focus:outline-none"></textarea>
+            <input type="text" id="itemObservation" placeholder="{{ form_placeholder_observation }}"
+                class="w-full p-3 border-2 border-bg-tertiary bg-bg-tertiary text-text-primary rounded-lg text-base font-inherit focus:border-border-accent focus:outline-none">
         </div>
         <div class="mb-4 relative">
             <label for="tagInput" class="block mb-1.5 text-sm">{{ form_tags }}</label>
@@ -313,7 +313,7 @@
 </div>
 
 <div id="editItemBalloon"
-    class="modal max-md:absolute md:fixed top-1/2 max-md:top-24 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] md:max-h-[90vh] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 md:overflow-hidden max-md:mb-24">
+    class="modal fixed top-1/2 max-md:top-32 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] max-h-[90vh] max-md:max-h-[calc(100vh-120px)] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 overflow-hidden">
     <div class="flex justify-between items-center p-5 pb-4 shrink-0">
         <h3 class="m-0 text-text-primary text-xl font-bold">{{ modal_edit_title }}</h3>
         <button
@@ -328,7 +328,7 @@
         <div class="mb-4">
             <label for="editItemInput" class="block mb-1.5 text-sm">{{ form_text_code }}</label>
             <textarea id="editItemInput" rows="4"
-                class="w-full p-3 border-2 border-bg-tertiary bg-bg-tertiary text-text-primary rounded-lg text-base font-inherit resize-none focus:border-border-accent focus:outline-none [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-text-muted [&::-webkit-scrollbar-thumb]:rounded"></textarea>
+                class="w-full p-3 border-2 border-bg-tertiary bg-bg-tertiary text-text-primary rounded-lg text-base font-inherit resize-none focus:border-border-accent focus:outline-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"></textarea>
         </div>
         <div class="flex items-center gap-2 mb-4 -mt-1.5">
             <input type="checkbox" id="editItemIsCodeCheckbox" class="accent-accent cursor-pointer">
@@ -337,8 +337,8 @@
         </div>
         <div class="mb-4">
             <label for="editItemObservation" class="block mb-1.5 text-sm">{{ form_observations }}</label>
-            <textarea id="editItemObservation" rows="2" placeholder="{{ form_placeholder_observation }}"
-                class="w-full p-3 border-2 border-bg-tertiary bg-bg-tertiary text-text-primary rounded-lg text-base font-inherit resize-none focus:border-border-accent focus:outline-none"></textarea>
+            <input type="text" id="editItemObservation" placeholder="{{ form_placeholder_observation }}"
+                class="w-full p-3 border-2 border-bg-tertiary bg-bg-tertiary text-text-primary rounded-lg text-base font-inherit focus:border-border-accent focus:outline-none">
         </div>
         <div class="mb-4 relative">
             <label for="editTagInput" class="block mb-1.5 text-sm">{{ form_tags }}</label>
@@ -355,7 +355,7 @@
 </div>
 
 <div id="confirmationBalloon"
-    class="modal max-md:absolute md:fixed top-1/2 max-md:top-24 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] md:max-h-[90vh] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 overflow-hidden max-md:mb-24">
+    class="modal max-md:absolute md:fixed top-1/2 max-md:top-32 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] md:max-h-[90vh] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 overflow-hidden max-md:mb-24">
     <div class="flex justify-between items-center p-5 pb-4 shrink-0">
         <h3 class="m-0 text-text-primary text-xl font-bold">{{ modal_delete_title }}</h3>
         <button
@@ -379,7 +379,7 @@
 </div>
 
 <div id="seeMoreBalloon"
-    class="modal max-md:absolute md:fixed top-1/2 max-md:top-24 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] md:max-h-[90vh] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 md:overflow-hidden max-md:mb-24">
+    class="modal fixed top-1/2 max-md:top-32 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] max-h-[90vh] max-md:max-h-[calc(100vh-120px)] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 overflow-hidden">
     <div class="flex justify-between items-center p-5 pb-4 shrink-0">
         <h3 class="m-0 text-text-primary text-xl font-bold">{{ modal_see_more_title }}</h3>
         <button
@@ -395,7 +395,7 @@
 </div>
 
 <div id="tagsBalloon"
-    class="modal max-md:absolute md:fixed top-1/2 max-md:top-24 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] md:max-h-[90vh] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 md:overflow-hidden max-md:mb-24">
+    class="modal fixed top-1/2 max-md:top-32 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] max-h-[90vh] max-md:max-h-[calc(100vh-120px)] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 overflow-hidden">
     <div class="flex justify-between items-center p-5 pb-4 shrink-0">
         <h3 class="m-0 text-text-primary text-xl font-bold">{{ modal_tags_title }}</h3>
         <button
@@ -409,7 +409,7 @@
 </div>
 
 <div id="settingsBalloon"
-    class="modal max-md:absolute md:fixed top-1/2 max-md:top-24 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] md:max-h-[90vh] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 md:overflow-hidden max-md:mb-24">
+    class="modal fixed top-1/2 max-md:top-32 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] max-h-[90vh] max-md:max-h-[calc(100vh-120px)] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 overflow-hidden">
     <div class="flex justify-between items-center p-5 pb-4 shrink-0">
         <h3 class="m-0 text-text-primary text-xl font-bold">{{ modal_settings_title }}</h3>
         <button
@@ -476,7 +476,7 @@
 </div>
 
 <div id="clearAllBalloon"
-    class="modal max-md:absolute md:fixed top-1/2 max-md:top-24 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] md:max-h-[90vh] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 md:overflow-hidden max-md:mb-24">
+    class="modal fixed top-1/2 max-md:top-32 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] max-h-[90vh] max-md:max-h-[calc(100vh-120px)] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 overflow-hidden">
     <div class="flex justify-between items-center p-5 pb-4 shrink-0">
         <h3 class="m-0 text-text-primary text-xl font-bold">{{ modal_clear_title }}</h3>
         <button
@@ -500,7 +500,7 @@
 </div>
 
 <div id="statsBalloon"
-    class="modal max-md:absolute md:fixed top-1/2 max-md:top-24 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] md:max-h-[90vh] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 md:overflow-hidden max-md:mb-24">
+    class="modal fixed top-1/2 max-md:top-32 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] max-h-[90vh] max-md:max-h-[calc(100vh-120px)] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 overflow-hidden">
     <div class="flex justify-between items-center p-5 pb-4 shrink-0">
         <h3 class="m-0 text-text-primary text-xl font-bold">{{ modal_stats_title }}</h3>
         <button
@@ -517,7 +517,7 @@
 </div>
 
 <div id="guideBalloon"
-    class="modal max-md:absolute md:fixed top-1/2 max-md:top-24 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] md:max-h-[90vh] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 md:overflow-hidden max-md:mb-24">
+    class="modal fixed top-1/2 max-md:top-32 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] max-h-[90vh] max-md:max-h-[calc(100vh-120px)] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 overflow-hidden">
     <div class="flex justify-between items-center p-5 pb-4 shrink-0">
         <h3 class="m-0 text-text-primary text-xl font-bold">{{ modal_info_title }}</h3>
         <button
@@ -551,7 +551,7 @@
 </div>
 
 <div id="noticeBalloon"
-    class="modal max-md:absolute md:fixed top-1/2 max-md:top-24 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] md:max-h-[90vh] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 md:overflow-hidden max-md:mb-24">
+    class="modal fixed top-1/2 max-md:top-32 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] max-h-[90vh] max-md:max-h-[calc(100vh-120px)] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 overflow-hidden">
     <div class="flex justify-between items-center p-5 pb-4 shrink-0">
         <h3 id="noticeTitle" class="m-0 text-text-primary text-xl font-bold">{{ modal_notice_title }}</h3>
         <button

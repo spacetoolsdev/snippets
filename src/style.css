@@ -45,16 +45,3 @@
 body {
   font-family: 'Plus Jakarta Sans', sans-serif;
 }
-
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  border-radius: 0px;
-  background: var(--color-bg-elevated);
-}

@@ -6,11 +6,11 @@ import hljs from 'highlight.js';
 export function renderItems() {
     const resultsList = document.getElementById('resultsList');
     const emptyState = document.getElementById('emptyStatePlaceholder');
-    const backupWarning = document.getElementById('backupWarningPlaceholder'); // Nova constante
+    const backupWarning = document.getElementById('backupWarningPlaceholder');
     
     resultsList.innerHTML = '';
     emptyState.classList.add('hidden');
-    if (backupWarning) backupWarning.classList.add('hidden'); // Esconde o aviso por padrão
+    if (backupWarning) backupWarning.classList.add('hidden');
     
     const startIndex = (state.currentPage - 1) * state.itemsPerPage;
     const endIndex = startIndex + state.itemsPerPage;
@@ -19,7 +19,7 @@ export function renderItems() {
     if (itemsToRender.length === 0) {
         if (state.allItems.length === 0) {
             emptyState.classList.remove('hidden');
-            if (backupWarning) backupWarning.classList.remove('hidden'); // Mostra o aviso se não houver itens
+            if (backupWarning) backupWarning.classList.remove('hidden');
             renderPagination(0);
             return;
         } else {
@@ -55,18 +55,19 @@ export function renderItems() {
 
         if (item.observation?.trim()) {
             const obsDiv = document.createElement('div');
-            obsDiv.className = 'text-sm text-text-secondary bg-bg-tertiary px-3 py-2 mt-2 mb-2.5 rounded-full flex justify-between items-center';
+            obsDiv.className = 'text-sm text-text-secondary bg-bg-tertiary px-3 py-2 mt-2 mb-2.5 rounded-full flex justify-between items-center gap-2 overflow-hidden';
             
-            const isLong = item.observation.length > 30;
+            const isLong = item.observation.length > 40;
+            
             const obsText = document.createElement('span');
-            obsText.textContent = isLong ? item.observation.substring(0, 30) + '...' : item.observation;
-            obsText.className = 'whitespace-pre-wrap mr-2.5';
+            obsText.textContent = item.observation;
+            obsText.className = 'truncate flex-1 min-w-0';
             obsDiv.appendChild(obsText);
 
             if (isLong) {
                 const seeMoreBtn = document.createElement('a');
                 seeMoreBtn.href = 'javascript:void(0)';
-                seeMoreBtn.className = 'text-text-secondary text-xs no-underline cursor-pointer hover:text-text-primary';
+                seeMoreBtn.className = 'text-text-secondary text-xs no-underline cursor-pointer hover:text-text-primary shrink-0 whitespace-nowrap';
                 seeMoreBtn.textContent = getText('btn_see_more');
                 seeMoreBtn.setAttribute('data-tooltip', getText('tooltip_see_more'));
                 seeMoreBtn.addEventListener('click', () => {
@@ -89,7 +90,7 @@ export function renderItems() {
         actionsDiv.className = 'flex w-full items-center justify-between mt-4 pt-3 border-t border-border-secondary gap-2';
 
         const rightActionsDiv = document.createElement('div');
-        rightActionsDiv.className = 'flex flex-wrap gap-2 items-center justify-end';
+        rightActionsDiv.className = 'flex flex-wrap max-md:flex-nowrap gap-2 items-center justify-end';
 
         const favBtn = document.createElement('button');
         favBtn.className = `border-0 cursor-pointer transition-all duration-300 active:opacity-70 rounded-full shrink-0 w-9 h-9 flex items-center justify-center bg-bg-tertiary hover:bg-bg-button-hover ${item.isFavorite ? 'text-favorite' : 'text-text-primary'}`;
@@ -109,12 +110,12 @@ export function renderItems() {
         });
 
         const editBtn = document.createElement('button');
-        editBtn.className = 'bg-bg-tertiary text-text-primary border-0 py-2 px-4 rounded-full cursor-pointer text-sm transition-all duration-300 hover:bg-bg-button-hover active:opacity-70 flex items-center justify-center gap-2';
+        editBtn.className = 'bg-bg-tertiary text-text-primary border-0 py-2 px-4 max-md:p-0 max-md:w-9 max-md:h-9 rounded-full cursor-pointer text-sm transition-all duration-300 hover:bg-bg-button-hover active:opacity-70 flex items-center justify-center md:gap-2 shrink-0';
         editBtn.innerHTML = `
-            <svg class="w-5 h-5 fill-current">
-                <use href="/icons.svg#edit_note"></use>
+            <svg class="w-5 h-5 fill-current shrink-0">
+                <use href="/icons.svg#edit"></use>
             </svg>
-            <span>${getText('btn_edit')}</span>
+            <span class="max-md:hidden">${getText('btn_edit')}</span>
         `;
         editBtn.addEventListener('click', () => {
             document.getElementById('editItemIndex').value = realIndex;
@@ -126,12 +127,12 @@ export function renderItems() {
         });
 
         const copyBtn = document.createElement('button');
-        copyBtn.className = 'bg-bg-tertiary text-text-primary border-0 py-2 px-4 rounded-full cursor-pointer text-sm transition-all duration-300 hover:bg-bg-button-hover active:opacity-70 flex items-center justify-center gap-2';
+        copyBtn.className = 'bg-bg-tertiary text-text-primary border-0 py-2 px-4 max-md:p-0 max-md:w-9 max-md:h-9 rounded-full cursor-pointer text-sm transition-all duration-300 hover:bg-bg-button-hover active:opacity-70 flex items-center justify-center md:gap-2 shrink-0';
         copyBtn.innerHTML = `
-            <svg class="w-5 h-5 fill-current">
+            <svg class="w-5 h-5 fill-current shrink-0">
                 <use href="/icons.svg#content_copy"></use>
             </svg>
-            <span class="copy-text">${getText('btn_copy')}</span>
+            <span class="copy-text max-md:hidden">${getText('btn_copy')}</span>
         `;
         copyBtn.addEventListener('click', () => {
             item.copyCount = (item.copyCount || 0) + 1;
@@ -154,12 +155,12 @@ export function renderItems() {
         });
 
         const deleteBtn = document.createElement('button');
-        deleteBtn.className = 'bg-bg-tertiary text-text-primary border-0 py-2 px-4 rounded-full cursor-pointer text-sm transition-all duration-300 hover:bg-danger active:bg-[#8f2a1f] flex items-center justify-center gap-2';
+        deleteBtn.className = 'bg-bg-tertiary text-text-primary border-0 py-2 px-4 max-md:p-0 max-md:w-9 max-md:h-9 rounded-full cursor-pointer text-sm transition-all duration-300 hover:bg-danger active:bg-[#8f2a1f] flex items-center justify-center md:gap-2 shrink-0';
         deleteBtn.innerHTML = `
-            <svg class="w-5 h-5 fill-current">
+            <svg class="w-5 h-5 fill-current shrink-0">
                 <use href="/icons.svg#delete"></use>
             </svg>
-            <span>${getText('btn_delete')}</span>
+            <span class="max-md:hidden">${getText('btn_delete')}</span>
         `;
         deleteBtn.addEventListener('click', () => {
             state.itemToDeleteIndex = realIndex;
