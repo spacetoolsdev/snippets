@@ -173,7 +173,7 @@ export default {
         hero_title_1: 'Capture.',
         hero_title_highlight: 'Organize.',
         hero_title_2: 'Scale.',
-        hero_subtitle: 'The smart vault for your recurring texts, prompts, and information. Save what matters, access it instantly, and produce much faster.',
+        hero_subtitle: 'The smart repository for your recurring texts, prompts, and information. Save what matters, access it instantly, and produce much faster.',
         cta_button: 'Get Started',
         secondary_button: 'Explore Features',
 
@@ -205,7 +205,7 @@ export default {
         work_3_desc: 'Stop wasting energy remembering formats or long messages. The tool memorizes the details so you can focus on the results.',
 
         // Sessão AI
-        ai_title: 'Your AI Prompt Vault',
+        ai_title: 'Your AI Prompt Repository',
         ai_desc: 'Working with Artificial Intelligence requires long and perfectly calibrated prompts. Snippets is the ideal place to store these complex commands and find them in a second.',
         ai_feat_1_title: 'Simple Labels for Complex Texts',
         ai_feat_1_desc: 'Save a massive, complex command, but find it quickly by just searching for a simple observation, like "store instagram post".',
@@ -306,7 +306,7 @@ export default {
         description: 'Discover how Snippets can transform your routine and save hours of your day.',
         
         hero_title: 'The limit is your creativity.',
-        hero_subtitle: 'Explore smart ways to use your vault and discover how professionals are saving time and eliminating repetitive work.',
+        hero_subtitle: 'Explore smart ways to use your repository and discover how professionals are saving time and eliminating repetitive work.',
 
         idea_1_tag: '#ai-prompts',
         idea_1_title: 'Prompt Engineering',
@@ -390,7 +390,7 @@ export default {
         s4_desc: 'You have absolute control over your information. At any time, you can export your entire database in a secure JSON format, or use the "Reset" option within the application to permanently erase all data from your browser, leaving no trace.',
     
         s5_title: '5. Google Analytics & Statistics',
-        s5_desc: 'We use Google Analytics on our website solely to understand general visitor behavior (such as which pages are most visited and the type of device used). This information is aggregated, anonymous, and used exclusively to improve user experience and site performance. It is important to emphasize that these browsing statistics have no connection to the content you save locally in your personal "vault".',
+        s5_desc: 'We use Google Analytics on our website solely to understand general visitor behavior (such as which pages are most visited and the type of device used). This information is aggregated, anonymous, and used exclusively to improve user experience and site performance. It is important to emphasize that these browsing statistics have no connection to the content you save locally in your personal "repository".',
     },
 
     terms_page: {
@@ -411,7 +411,7 @@ export default {
         s3_desc: 'You agree to use Snippets only for lawful purposes and in a way that does not infringe the rights of, restrict, or inhibit anyone else\'s use and enjoyment of the tool. The content you save locally is your sole responsibility.',
         
         s4_title: '4. Intellectual Property',
-        s4_desc: 'All content you enter into your vault belongs to you. However, the source code, design, interface, and branding of Snippets are the exclusive property of its developers and are protected by copyright and intellectual property laws.',
+        s4_desc: 'All content you enter into your repository belongs to you. However, the source code, design, interface, and branding of Snippets are the exclusive property of its developers and are protected by copyright and intellectual property laws.',
         
         s5_title: '5. Disclaimer of Warranties and Limitation of Liability',
         s5_desc: 'Snippets is provided "as is" without any guarantees or warranties of any kind, either express or implied. Under no circumstances shall we be liable for any direct, indirect, incidental damages, or data loss arising from the use or inability to use our tool.'

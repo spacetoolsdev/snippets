@@ -173,7 +173,7 @@ export default {
         hero_title_1: 'Capture.',
         hero_title_highlight: 'Organize.',
         hero_title_2: 'Maximize.',
-        hero_subtitle: 'O cofre inteligente para seus textos, prompts e informações recorrentes. Guarde o que importa, acesse instantaneamente e produza muito mais rápido.',
+        hero_subtitle: 'O repositório inteligente para seus textos, prompts e informações recorrentes. Guarde o que importa, acesse instantaneamente e produza muito mais rápido.',
         cta_button: 'Começar Agora',
         secondary_button: 'Ver Funcionalidades',
 
@@ -205,7 +205,7 @@ export default {
         work_3_desc: 'Deixe de gastar energia lembrando formatos ou mensagens longas. A ferramenta memoriza os detalhes para você focar no resultado.',
 
         // Sessão AI
-        ai_title: 'O seu cofre de Prompts para IA',
+        ai_title: 'O seu repositório de Prompts para IA',
         ai_desc: 'Trabalhar com Inteligência Artificial exige prompts longos e perfeitamente calibrados. O Snippets é o lugar ideal para guardar esses comandos complexos e encontrá-los em um segundo.',
         ai_feat_1_title: 'Rótulos Simples para Textos Complexos',
         ai_feat_1_desc: 'Guarde um comando gigantesco e complexo, mas encontre-o rapidamente buscando apenas pela observação simples, como "post instagram da loja".',
@@ -307,7 +307,7 @@ export default {
         description: 'Descubra como o Snippets pode transformar a sua rotina e economizar horas do seu dia.',
         
         hero_title: 'O limite é a sua criatividade.',
-        hero_subtitle: 'Explore formas inteligentes de usar o seu cofre e descubra como profissionais estão ganhando tempo e evitando o trabalho repetitivo.',
+        hero_subtitle: 'Explore formas inteligentes de usar o seu repositório e descubra como profissionais estão ganhando tempo e evitando o trabalho repetitivo.',
 
         idea_1_tag: '#ia-prompts',
         idea_1_title: 'Engenharia de Prompts',
@@ -391,7 +391,7 @@ export default {
         s4_desc: 'Você tem o controle absoluto sobre as suas informações. A qualquer momento, você pode exportar toda a sua base de dados em um formato JSON seguro, ou utilizar a opção "Reset" dentro do aplicativo para apagar permanentemente todos os dados do seu navegador, sem deixar rastros.',
     
         s5_title: '5. Google Analytics e Estatísticas',
-        s5_desc: 'Utilizamos o Google Analytics em nosso site apenas para entender o comportamento geral dos visitantes (como quais páginas são mais acessadas e o tipo de dispositivo utilizado). Essas informações são agregadas, anônimas e servem exclusivamente para melhorarmos a experiência do usuário e o desempenho do site. É importante reforçar que essas estatísticas de navegação não têm qualquer ligação com o conteúdo que você salva localmente no seu "cofre" pessoal.',
+        s5_desc: 'Utilizamos o Google Analytics em nosso site apenas para entender o comportamento geral dos visitantes (como quais páginas são mais acessadas e o tipo de dispositivo utilizado). Essas informações são agregadas, anônimas e servem exclusivamente para melhorarmos a experiência do usuário e o desempenho do site. É importante reforçar que essas estatísticas de navegação não têm qualquer ligação com o conteúdo que você salva localmente no seu "repositório" pessoal.',
     },
 
     terms_page: {
@@ -412,7 +412,7 @@ export default {
         s3_desc: 'Você concorda em utilizar o Snippets apenas para fins lícitos e de maneira que não infrinja os direitos de terceiros, nem restrinja ou iniba o uso e usufruto da ferramenta por qualquer outra pessoa. O conteúdo que você salva localmente é de sua total responsabilidade.',
         
         s4_title: '4. Propriedade Intelectual',
-        s4_desc: 'Todo o conteúdo inserido por você no seu cofre pertence a você. No entanto, o código-fonte, o design, a interface e a marca do Snippets são propriedades exclusivas de seus desenvolvedores e estão protegidos pelas leis de direitos autorais e propriedade intelectual.',
+        s4_desc: 'Todo o conteúdo inserido por você no seu repositório pertence a você. No entanto, o código-fonte, o design, a interface e a marca do Snippets são propriedades exclusivas de seus desenvolvedores e estão protegidos pelas leis de direitos autorais e propriedade intelectual.',
         
         s5_title: '5. Isenção de Garantias e Limitação de Responsabilidade',
         s5_desc: 'O Snippets é fornecido "no estado em que se encontra" (as is), sem garantias de qualquer tipo, expressas ou implícitas. Em nenhuma circunstância seremos responsáveis por quaisquer danos diretos, indiretos, incidentais ou perda de dados decorrentes do uso ou da incapacidade de usar a nossa ferramenta.'
