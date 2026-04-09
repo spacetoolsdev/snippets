@@ -51,13 +51,16 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 
-<body class="bg-bg-primary text-text-primary font-sans antialiased overflow-x-hidden selection:bg-accent selection:text-text-dark">
+<body class="bg-bg-primary text-text-primary font-sans antialiased selection:bg-accent selection:text-text-dark">
 
     <div id="global-header-placeholder"></div>
 
-    <div class="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#662D91] rounded-[100%] blur-[180px] opacity-20 pointer-events-none -z-10"></div>
+    <div class="absolute top-0 left-0 w-full h-[600px] overflow-hidden pointer-events-none -z-20">
+        <div class="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#662D91] rounded-[100%] blur-[180px] opacity-20">
+        </div>
+    </div>
 
-    <main class="w-full flex flex-col items-center pt-40 md:pt-52">
+    <main class="w-full overflow-x-hidden flex flex-col items-center pt-40 md:pt-52">
 
         <section class="w-[90%] max-w-[1200px] flex flex-col items-center text-center px-4 relative z-10 mb-20 md:mb-32">
             <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight max-w-4xl">
