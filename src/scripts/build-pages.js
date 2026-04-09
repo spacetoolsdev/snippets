@@ -24,7 +24,7 @@ function getNestedValue(obj, objPath) {
 
 function translateHTML(htmlText, locale) {
     return htmlText.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (match, p1) => {
-        if (p1 === 'lang') return locale.lang || 'en';
+        if (p1 === 'lang') return match;
         const value = getNestedValue(locale, p1);
         return value !== undefined ? value : match;
     });
@@ -84,7 +84,13 @@ function buildPages() {
             const url = lKey === 'en'
                 ? `${domain}/${rName ? rName + '/' : ''}`
                 : `${domain}/${lKey}/${rName ? rName + '/' : ''}`;
-            alternateLinks.push(`<link rel="alternate" hreflang="${lKey}" href="${url}">`);
+            
+            const hreflang = lKey === 'pt' ? 'pt-BR' : lKey;
+            alternateLinks.push(`<link rel="alternate" hreflang="${hreflang}" href="${url}">`);
+            
+            if (lKey === 'en') {
+                alternateLinks.push(`<link rel="alternate" hreflang="x-default" href="${url}">`);
+            }
         }
         const alternateTagsHTML = alternateLinks.join('\n    ');
 
@@ -106,15 +112,20 @@ function buildPages() {
                 ? `${domain}/${routeName ? routeName + '/' : ''}`
                 : `${domain}/${langKey}/${routeName ? routeName + '/' : ''}`;
 
+            const seoLang = langKey === 'pt' ? 'pt-BR' : langKey;
+
             let fullHtml = template
                 .replace(/<div\s+id="global-header-placeholder"\s*>\s*<\/div>/i, headerTemplate)
                 .replace(/<div\s+id="global-footer-placeholder"\s*>\s*<\/div>/i, footerTemplate);
 
             let html = translateHTML(fullHtml, locale);
+            
             html = html.replace(/\{\{\s*canonical_url\s*\}\}/g, canonicalUrl);
+            html = html.replace(/\{\{\s*lang\s*\}\}/g, seoLang);
+            html = html.replace(/\{\{\s*alternate_links\s*\}\}/g, alternateTagsHTML);
             
             const metaSupportedLocales = `<meta name="supported-locales" content="${Object.keys(locales).join(',')}">`;
-            html = html.replace('</head>', `    ${alternateTagsHTML}\n    ${metaSupportedLocales}\n</head>`);
+            html = html.replace(/<\/head>/i, `    ${metaSupportedLocales}\n</head>`);
 
             if (!fs.existsSync(outDirPath)) {
                 fs.mkdirSync(outDirPath, { recursive: true });
