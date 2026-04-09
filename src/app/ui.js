@@ -1,5 +1,7 @@
 import { getText } from '../i18n/index.js';
-import { openModal } from './modals.js';
+import { state } from './state.js';
+import { filterItems } from './search.js';
+import { renderTagsBar } from './tags.js';
 
 export function closeMobileMenu() {
     const sidebar = document.getElementById('sidebar');
@@ -113,9 +115,36 @@ export function initUI() {
         });
     }
 
-    document.getElementById('homeBtn')?.addEventListener('click', () => switchView('viewList'));
-    document.getElementById('favoritesBtn')?.addEventListener('click', () => switchView('viewList'));
-    document.getElementById('tagsBtn')?.addEventListener('click', () => openModal('tagsBalloon'));
+    document.getElementById('homeBtn')?.addEventListener('click', () => {
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) searchInput.value = '';
+        
+        state.activeTags = [];
+        state.isShowingFavorites = false;
+        
+        if (typeof filterItems === 'function') filterItems('');
+        if (typeof renderTagsBar === 'function') renderTagsBar();
+        
+        switchView('viewList');
+    });
+
+    document.getElementById('favoritesBtn')?.addEventListener('click', () => {
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) searchInput.value = '';
+        
+        state.activeTags = [];
+        state.isShowingFavorites = true;
+        
+        if (typeof filterItems === 'function') filterItems('');
+        if (typeof renderTagsBar === 'function') renderTagsBar();
+        
+        switchView('viewList');
+    });
+
+    document.getElementById('tagsBtn')?.addEventListener('click', () => {
+        switchView('viewList');
+    });
+
     document.getElementById('addTextBtn')?.addEventListener('click', () => switchView('viewAdd'));
     document.getElementById('placeholderAddBtn')?.addEventListener('click', () => switchView('viewAdd'));
     document.getElementById('statsBtn')?.addEventListener('click', () => switchView('viewStats'));

@@ -2,6 +2,7 @@ import { state, addItemToState, updateItemInState, deleteItemFromState } from '.
 import { filterItems } from './search.js';
 import { closeAllModals } from './modals.js';
 import { switchView } from './ui.js';
+import { renderTagsBar } from './tags.js';
 
 export function initForms() {
     const addItemForm = document.getElementById('addItemForm');
@@ -47,6 +48,7 @@ export function initForms() {
         state.isShowingFavorites = false;
         
         filterItems('');
+        renderTagsBar();
         switchView('viewList');
     });
 
@@ -89,6 +91,7 @@ export function initForms() {
             
             const searchInput = document.getElementById('searchInput');
             filterItems(searchInput?.value || '', state.activeTags, state.isShowingFavorites);
+            renderTagsBar();
             switchView('viewList');
         }
     });
@@ -105,6 +108,7 @@ export function initForms() {
             const searchInput = document.getElementById('searchInput');
             filterItems(searchInput?.value || '', state.activeTags, state.isShowingFavorites);
             
+            renderTagsBar();
             state.itemToDeleteIndex = null;
             closeAllModals();
         }

@@ -98,15 +98,6 @@
                 <span class="btn-text ml-3 whitespace-nowrap">{{ sidebar_add }}</span>
             </button>
 
-            <button id="tagsBtn"
-                class="menu-action-btn bg-bg-menu-vert text-text-secondary border-0 cursor-pointer transition-all duration-300 active:opacity-70 rounded-full h-11 md:h-[50px] px-4 text-base flex items-center justify-start hover:bg-bg-tertiary group-[.is-minimized]:w-[50px] group-[.is-minimized]:px-0 group-[.is-minimized]:justify-center"
-                data-tooltip="{{ tooltip_tags }}">
-                <svg class="w-6 h-6 fill-current shrink-0">
-                    <use href="/icons.svg#tag"></use>
-                </svg>
-                <span class="btn-text ml-3 whitespace-nowrap">{{ sidebar_tags }}</span>
-            </button>
-
             <button id="settingsBtn"
                 class="menu-action-btn bg-bg-menu-vert text-text-secondary border-0 cursor-pointer transition-all duration-300 active:opacity-70 rounded-full h-11 md:h-[50px] px-4 text-base flex items-center justify-start hover:bg-bg-tertiary group-[.is-minimized]:w-[50px] group-[.is-minimized]:px-0 group-[.is-minimized]:justify-center"
                 data-tooltip="{{ tooltip_settings }}">
@@ -251,6 +242,11 @@
                     <p class="m-0 text-text-secondary text-base">{{ warning_backup_desc }}</p>
                 </div>
             </div>
+        </div>
+
+        <div id="tagsBarContainer" class="w-full mb-4 overflow-hidden hidden transition-all duration-300">
+            <div id="tagsBar" class="flex overflow-x-auto gap-2 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                </div>
         </div>
 
         <ul id="resultsList" class="list-none p-0"></ul>
@@ -443,20 +439,6 @@
             class="close-btn bg-bg-tertiary text-text-primary border-none py-3 px-4 rounded-full font-bold cursor-pointer transition-colors hover:bg-bg-button-hover active:opacity-70">{{
             btn_keep }}</button>
     </div>
-</div>
-
-<div id="tagsBalloon"
-    class="modal fixed top-1/2 max-md:top-32 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] max-h-[90vh] max-md:max-h-[calc(100vh-120px)] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 overflow-hidden">
-    <div class="flex justify-between items-center p-5 pb-4 shrink-0">
-        <h3 class="m-0 text-text-primary text-xl font-bold">{{ modal_tags_title }}</h3>
-        <button
-            class="close-btn bg-transparent border-none text-text-primary cursor-pointer flex items-center justify-center hover:text-accent duration-300 active:opacity-70">
-            <svg class="w-6 h-6 fill-current">
-                <use href="/icons.svg#close"></use>
-            </svg>
-        </button>
-    </div>
-    <ul id="tagsList" class="list-none p-5 pt-0 flex flex-wrap gap-2 justify-center overflow-y-auto"></ul>
 </div>
 
 <div id="clearAllBalloon"

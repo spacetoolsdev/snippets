@@ -1,6 +1,5 @@
 import { state } from './state.js';
 import { filterItems } from './search.js';
-import { closeAllModals, openModal } from './modals.js';
 import { getText } from '../i18n/index.js';
 
 export function getAllTags() {
@@ -8,26 +7,31 @@ export function getAllTags() {
     return [...new Set(allTags)].sort();
 }
 
-export function renderTagsModal() {
-    const tagsList = document.getElementById('tagsList');
-    tagsList.innerHTML = '';
+// Nova função para renderizar a Pill Bar
+export function renderTagsBar() {
+    const tagsBarContainer = document.getElementById('tagsBarContainer');
+    const tagsBar = document.getElementById('tagsBar');
     
+    if (!tagsBar || !tagsBarContainer) return;
+    
+    tagsBar.innerHTML = '';
     const tags = getAllTags();
     
+    // Se não tiver tags, esconde a barra
     if (tags.length === 0) {
-        tagsList.innerHTML = `<p class="text-text-secondary text-center w-full py-5">${getText('empty_list_tags')}</p>`;
+        tagsBarContainer.classList.add('hidden');
         return;
     }
 
+    tagsBarContainer.classList.remove('hidden');
+
     tags.forEach(tag => {
-        const li = document.createElement('li');
         const tagButton = document.createElement('button');
-        
         tagButton.textContent = `#${tag}`;
-        tagButton.className = `border-0 py-2 px-4 rounded-full cursor-pointer text-sm transition-colors duration-300 ${state.activeTags.includes(tag) ? 'bg-accent text-text-dark font-bold' : 'bg-bg-tertiary text-text-primary hover:bg-bg-button-hover'}`;
+        // Classes da pílula (arredondada, sem quebra de texto, shrink-0 para não esmagar)
+        tagButton.className = `border-0 py-1.5 px-4 rounded-full cursor-pointer text-sm transition-colors duration-300 whitespace-nowrap shrink-0 ${state.activeTags.includes(tag) ? 'bg-accent text-text-dark font-bold' : 'bg-bg-tertiary text-text-primary hover:bg-bg-button-hover'}`;
         
         tagButton.addEventListener('click', () => {
-            closeAllModals();
             const tagIndex = state.activeTags.indexOf(tag);
             if (tagIndex > -1) {
                 state.activeTags.splice(tagIndex, 1);
@@ -39,11 +43,11 @@ export function renderTagsModal() {
             if (searchInput) searchInput.value = '';
             
             state.isShowingFavorites = false;
-            filterItems('', state.activeTags);
+            renderTagsBar(); // Atualiza a cor das pílulas
+            filterItems('', state.activeTags); // Filtra a lista
         });
         
-        li.appendChild(tagButton);
-        tagsList.appendChild(li);
+        tagsBar.appendChild(tagButton);
     });
 }
 
@@ -128,30 +132,12 @@ function handleAutocompleteNavigation(event, inputElement, autocompleteContainer
     }
 }
 
-function closeMobileMenu() {
-    const sidebar = document.getElementById('sidebar');
-    const overlay = document.getElementById('overlay');
-    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
-    const useElement = mobileMenuToggle?.querySelector('use');
-
-    if (sidebar && !sidebar.classList.contains('max-md:-translate-x-full')) {
-        sidebar.classList.add('max-md:-translate-x-full');
-        if(overlay) overlay.classList.add('opacity-0', 'pointer-events-none');
-        
-        if (useElement) {
-            useElement.setAttribute('href', '/icons.svg#menu');
-        }
-    }
-}
-
-// Nova função para gerenciar o Enter no campo de tags
 function handleTagInput(event, inputElement, autocompleteContainer) {
     if (event.key === 'Enter') {
         const hasSelection = autocompleteContainer.querySelector('.bg-bg-tertiary');
         if (hasSelection) return;
 
         event.preventDefault();
-        
         removeDuplicatesFromTagInput(inputElement);
 
         const inputValue = inputElement.value.trim();
@@ -164,11 +150,8 @@ function handleTagInput(event, inputElement, autocompleteContainer) {
 }
 
 export function initTags() {
-    document.getElementById('tagsBtn')?.addEventListener('click', () => {
-        renderTagsModal();
-        openModal('tagsBalloon');
-        closeMobileMenu();
-    });
+    // Renderiza a barra na inicialização
+    renderTagsBar();
 
     const tagInput = document.getElementById('tagInput');
     const autocompleteContainer = document.getElementById('autocompleteContainer');
