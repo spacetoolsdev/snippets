@@ -159,8 +159,16 @@ export default {
         insights: 'Insights',
         privacy: 'Privacy Policy',
         terms: 'Terms of Service',
-        
+
         all_rights_reserved: 'All rights reserved.'
+    },
+
+    aria: {
+        logo_home: "Go to Snippets homepage",
+        github: "Visit Space Tools dev GitHub profile",
+        spacetools: "Visit Space Tools dev official website",
+        lang_toggle: "Open language selector",
+        mobile_menu: "Open main menu"
     },
 
     // Página Inicial
@@ -173,7 +181,7 @@ export default {
         hero_title_1: 'Capture.',
         hero_title_highlight: 'Organize.',
         hero_title_2: 'Scale.',
-        hero_subtitle: 'The smart repository for your recurring texts, prompts, and information. Save what matters, access it instantly, and produce much faster.',
+        hero_subtitle: 'The smart repository for your recurring texts, prompts, and information.',
         cta_button: 'Get Started',
         secondary_button: 'Explore Features',
 

@@ -3,7 +3,9 @@
         <div class="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
 
             <div class="md:col-span-5">
-                <img src="/snippets.svg" alt="Snippets Logo" class="h-10 w-auto mb-3 opacity-90">
+                <a href="{{ links.home }}" class="flex items-center" aria-label="{{ aria.logo_home }}">
+                    <img src="/snippets.svg" alt="Logo" class="h-10 w-auto mb-3">
+                </a>
                 <p class="text-text-secondary text-lg leading-relaxed max-w-sm">
                     {{ footer.brand_desc }}
                 </p>
@@ -34,14 +36,14 @@
                 <h4 class="text-accent font-bold mb-6 text-xs uppercase tracking-[0.2em]">{{ footer.connect_title }}
                 </h4>
                 <div class="flex gap-4">
-                    <a href="https://github.com/spacetoolsdev" target="_blank" rel="noopener noreferrer"
+                    <a href="https://github.com/spacetoolsdev" target="_blank" rel="noopener noreferrer" aria-label="{{ aria.github }}"
                         class="w-10 h-10 rounded-full bg-bg-tertiary flex items-center justify-center hover:bg-accent hover:text-text-dark transition-all duration-300">
                         <svg class="w-5 h-5 fill-current">
                             <use href="/icons.svg#github"></use>
                         </svg>
                     </a>
 
-                    <a href="https://spacetools.dev/" target="_blank" rel="noopener noreferrer"
+                    <a href="https://spacetools.dev/" target="_blank" rel="noopener noreferrer" aria-label="{{ aria.spacetools }}"
                         class="w-10 h-10 rounded-full bg-bg-tertiary flex items-center justify-center hover:bg-accent hover:text-text-dark transition-all duration-300">
                         <svg class="w-5 h-5 fill-current">
                             <use href="/icons.svg#spacetools"></use>

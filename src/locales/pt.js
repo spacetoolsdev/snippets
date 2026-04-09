@@ -163,6 +163,14 @@ export default {
         all_rights_reserved: 'Todos os direitos reservados.'
     },
 
+    aria: {
+        logo_home: "Ir para a página inicial do Snippets",
+        github: "Visitar o perfil da Space Tools dev no GitHub",
+        spacetools: "Visitar o site oficial da Space Tools dev",
+        lang_toggle: "Abrir seletor de idiomas",
+        mobile_menu: "Abrir menu principal"
+    },
+
     // Página Inicial
     home: {
         title: 'Snippets - Pare de digitar as mesmas coisas todos os dias',
@@ -173,7 +181,7 @@ export default {
         hero_title_1: 'Capture.',
         hero_title_highlight: 'Organize.',
         hero_title_2: 'Maximize.',
-        hero_subtitle: 'O repositório inteligente para seus textos, prompts e informações recorrentes. Guarde o que importa, acesse instantaneamente e produza muito mais rápido.',
+        hero_subtitle: 'O repositório inteligente para seus textos, prompts e informações recorrentes.',
         cta_button: 'Começar Agora',
         secondary_button: 'Ver Funcionalidades',
 
