@@ -31,9 +31,11 @@
     {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
+        "@id": "{{ canonical_url }}#webpage-{{ lang }}",
         "name": "{{ insights_page.title }}",
         "description": "{{ insights_page.description }}",
         "url": "{{ canonical_url }}",
+        "inLanguage": "{{ lang }}",
         "author": {
             "@type": "Person",
             "name": "Jefferson Elias",

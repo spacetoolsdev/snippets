@@ -24,6 +24,28 @@
     <link rel="stylesheet" href="/src/style.css">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": "{{ canonical_url }}#webpage-{{ lang }}",
+        "name": "{{ privacy_page.title }}",
+        "description": "{{ privacy_page.description }}",
+        "url": "{{ canonical_url }}",
+        "inLanguage": "{{ lang }}",
+        "author": {
+            "@type": "Person",
+            "name": "Jefferson Elias",
+            "url": "https://github.com/jefferson-elias"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Space Tools dev",
+            "url": "https://github.com/spacetoolsdev"
+        }
+    }
+    </script>
 </head>
 
 <body class="bg-bg-primary text-text-primary font-sans antialiased selection:bg-accent selection:text-text-dark">

@@ -93,23 +93,12 @@ document.addEventListener('DOMContentLoaded', async () => {
                 e.preventDefault();
                 
                 const selectedLang = link.getAttribute('data-lang');
-                if (!selectedLang) return;
-                
-                localStorage.setItem('snippetsLang', selectedLang);
-                closeLangPopover();
-
-                const alternateLink = document.querySelector(`link[rel="alternate"][hreflang="${selectedLang}"]`);
-                
-                if (alternateLink && alternateLink.href) {
-                    try {
-                        const targetUrl = new URL(alternateLink.href);
-                        window.location.href = targetUrl.pathname;
-                    } catch(err) {
-                        window.location.href = alternateLink.href;
-                    }
-                } else {
-                    window.location.href = selectedLang === 'en' ? '/' : `/${selectedLang}/`;
+                if (selectedLang) {
+                    localStorage.setItem('snippetsLang', selectedLang);
                 }
+                
+                closeLangPopover();
+                window.location.href = link.href;
             });
         });
     }

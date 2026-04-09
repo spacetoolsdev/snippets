@@ -78,18 +78,26 @@ function buildPages() {
         const template = fs.readFileSync(pagePath, 'utf-8');
 
         const alternateLinks = [];
+        const navUrls = {};
         for (const [lKey, lData] of Object.entries(locales)) {
             let rName = lData.routes?.[page] ?? page;
             if (rName === 'home') rName = '';
-            const url = lKey === 'en'
+            
+            const absoluteUrl = lKey === 'en'
                 ? `${domain}/${rName ? rName + '/' : ''}`
                 : `${domain}/${lKey}/${rName ? rName + '/' : ''}`;
+                
+            const relativeUrl = lKey === 'en'
+                ? `/${rName ? rName + '/' : ''}`
+                : `/${lKey}/${rName ? rName + '/' : ''}`;
+            
+            navUrls[lKey] = relativeUrl;
             
             const hreflang = lKey === 'pt' ? 'pt-BR' : lKey;
-            alternateLinks.push(`<link rel="alternate" hreflang="${hreflang}" href="${url}">`);
+            alternateLinks.push(`<link rel="alternate" hreflang="${hreflang}" href="${absoluteUrl}">`);
             
             if (lKey === 'en') {
-                alternateLinks.push(`<link rel="alternate" hreflang="x-default" href="${url}">`);
+                alternateLinks.push(`<link rel="alternate" hreflang="x-default" href="${absoluteUrl}">`);
             }
         }
         const alternateTagsHTML = alternateLinks.join('\n    ');
@@ -123,6 +131,8 @@ function buildPages() {
             html = html.replace(/\{\{\s*canonical_url\s*\}\}/g, canonicalUrl);
             html = html.replace(/\{\{\s*lang\s*\}\}/g, seoLang);
             html = html.replace(/\{\{\s*alternate_links\s*\}\}/g, alternateTagsHTML);
+            html = html.replace(/\{\{\s*url_en\s*\}\}/g, navUrls.en);
+            html = html.replace(/\{\{\s*url_pt\s*\}\}/g, navUrls.pt);
             
             const metaSupportedLocales = `<meta name="supported-locales" content="${Object.keys(locales).join(',')}">`;
             html = html.replace(/<\/head>/i, `    ${metaSupportedLocales}\n</head>`);
