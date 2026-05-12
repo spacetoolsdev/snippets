@@ -7,7 +7,7 @@ export function getAllTags() {
     return [...new Set(allTags)].sort();
 }
 
-// Nova função para renderizar a Pill Bar
+// Renderiza a Pill Bar
 export function renderTagsBar() {
     const tagsBarContainer = document.getElementById('tagsBarContainer');
     const tagsBar = document.getElementById('tagsBar');
@@ -28,10 +28,15 @@ export function renderTagsBar() {
     tags.forEach(tag => {
         const tagButton = document.createElement('button');
         tagButton.textContent = `#${tag}`;
-        // Classes da pílula (arredondada, sem quebra de texto, shrink-0 para não esmagar)
         tagButton.className = `border-0 py-1.5 px-4 rounded-full cursor-pointer text-sm transition-colors duration-300 whitespace-nowrap shrink-0 ${state.activeTags.includes(tag) ? 'bg-accent text-text-dark font-bold' : 'bg-bg-tertiary text-text-primary hover:bg-bg-button-hover'}`;
         
-        tagButton.addEventListener('click', () => {
+        tagButton.addEventListener('click', (e) => {
+            // TRAVA DE SEGURANÇA: Se o usuário estiver arrastando a barra, ignora o clique!
+            if (tagsBar.dataset.isDragging === 'true') {
+                e.preventDefault();
+                return;
+            }
+
             const tagIndex = state.activeTags.indexOf(tag);
             if (tagIndex > -1) {
                 state.activeTags.splice(tagIndex, 1);
@@ -43,8 +48,8 @@ export function renderTagsBar() {
             if (searchInput) searchInput.value = '';
             
             state.isShowingFavorites = false;
-            renderTagsBar(); // Atualiza a cor das pílulas
-            filterItems('', state.activeTags); // Filtra a lista
+            renderTagsBar(); 
+            filterItems('', state.activeTags); 
         });
         
         tagsBar.appendChild(tagButton);
@@ -150,8 +155,49 @@ function handleTagInput(event, inputElement, autocompleteContainer) {
 }
 
 export function initTags() {
-    // Renderiza a barra na inicialização
     renderTagsBar();
+
+    // === LÓGICA DE ARRASTAR PARA ROLAR (Drag to Scroll) ===
+    const tagsBar = document.getElementById('tagsBar');
+    if (tagsBar) {
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        tagsBar.addEventListener('mousedown', (e) => {
+            isDown = true;
+            tagsBar.dataset.isDragging = 'false'; // Reseta o estado
+            startX = e.pageX - tagsBar.offsetLeft;
+            scrollLeft = tagsBar.scrollLeft;
+            // Opcional: muda o cursor para uma "mãozinha agarrando"
+            tagsBar.style.cursor = 'grabbing'; 
+        });
+
+        tagsBar.addEventListener('mouseleave', () => {
+            isDown = false;
+            tagsBar.style.cursor = '';
+        });
+
+        tagsBar.addEventListener('mouseup', () => {
+            isDown = false;
+            tagsBar.style.cursor = '';
+        });
+
+        tagsBar.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - tagsBar.offsetLeft;
+            const walk = (x - startX); // Calcula a distância movida exata
+            
+            // Se moveu mais de 5 pixels, consideramos que foi um "Arrasto" e não um "Clique"
+            if (Math.abs(walk) > 5) {
+                tagsBar.dataset.isDragging = 'true';
+            }
+            
+            // O multiplicador foi removido! Agora o movimento é 1:1 com o mouse
+            tagsBar.scrollLeft = scrollLeft - walk; 
+        });
+    }
 
     const tagInput = document.getElementById('tagInput');
     const autocompleteContainer = document.getElementById('autocompleteContainer');
