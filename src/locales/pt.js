@@ -82,7 +82,7 @@ export default {
     empty_state_desc: "Comece a organizar seus textos e códigos agora mesmo.",
     btn_new_text: "Novo Texto",
     btn_import_short: "Importar",
-    footer_copyright: "© Snippets. Space Tools Development.",
+    footer_copyright: "© Snippets. Space Tools dev.",
     footer_copyright_2: "Todos os direitos reservados.",
     empty_list_search: "Nenhum resultado encontrado.",
     btn_see_more: "Ver mais",
