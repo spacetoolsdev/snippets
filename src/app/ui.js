@@ -66,14 +66,16 @@ export function initUI() {
     if (sidebarToggle && sidebar) {
         sidebarToggle.addEventListener('click', () => {
             if (sidebar.classList.contains('is-minimized')) {
-                sidebar.classList.remove('w-[var(--width-sidebar-collapsed)]');
-                sidebar.classList.add('w-[var(--width-sidebar)]');
+                // EXPANDINDO O MENU (Controle nativo de largura)
+                sidebar.style.width = 'var(--width-sidebar)';
+                
                 sidebar.querySelectorAll('.btn-text').forEach(el => el.style.display = 'block');
                 sidebarToggle.setAttribute('data-tooltip', getText('tooltip_collapse'));
                 sidebar.classList.remove('is-minimized');
             } else {
-                sidebar.classList.remove('w-[var(--width-sidebar)]');
-                sidebar.classList.add('w-[var(--width-sidebar-collapsed)]');
+                // MINIMIZANDO O MENU (Controle nativo de largura)
+                sidebar.style.width = 'var(--width-sidebar-collapsed)';
+                
                 sidebar.querySelectorAll('.btn-text').forEach(el => el.style.display = 'none');
                 sidebarToggle.setAttribute('data-tooltip', getText('tooltip_expand'));
                 sidebar.classList.add('is-minimized');

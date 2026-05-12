@@ -212,7 +212,7 @@ function renderPagination(totalItems) {
         if (state.currentPage > 1) {
             state.currentPage--;
             renderItems();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById('content-area')?.scrollTo({ top: 0, behavior: 'smooth' });
         }
     });
     paginationContainer.appendChild(prevBtn);
@@ -224,7 +224,7 @@ function renderPagination(totalItems) {
         pageBtn.addEventListener('click', () => {
             state.currentPage = i;
             renderItems();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById('content-area')?.scrollTo({ top: 0, behavior: 'smooth' });
         });
         paginationContainer.appendChild(pageBtn);
     }
@@ -237,7 +237,7 @@ function renderPagination(totalItems) {
         if (state.currentPage < totalPages) {
             state.currentPage++;
             renderItems();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById('content-area')?.scrollTo({ top: 0, behavior: 'smooth' });
         }
     });
     paginationContainer.appendChild(nextBtn);

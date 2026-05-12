@@ -161,7 +161,7 @@ export function initSearch() {
         state.activeTags = [];
         state.isShowingFavorites = false;
         filterItems('');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.getElementById('content-area')?.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     // Navegação para Favoritos
@@ -172,6 +172,6 @@ export function initSearch() {
         state.activeTags = [];
         state.isShowingFavorites = true;
         filterItems('', [], true);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.getElementById('content-area')?.scrollTo({ top: 0, behavior: 'smooth' });
     });
 }

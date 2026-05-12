@@ -41,7 +41,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 
-<body class="flex items-start overflow-hidden bg-bg-primary text-text-primary h-screen"></body>
+<body class="flex overflow-hidden bg-bg-primary text-text-primary h-screen w-full">
 <div id="preloader"
     class="fixed inset-0 bg-bg-primary z-[9999] flex justify-center items-center transition-opacity duration-300">
     <div class="w-[50px] h-[50px] border-[6px] border-white/45 border-t-accent rounded-full animate-spin"></div>
@@ -52,7 +52,8 @@
 </div>
 
 <aside id="sidebar"
-    class="group fixed top-0 left-0 w-[var(--width-sidebar)] h-screen z-[1000] bg-bg-menu-vert flex flex-col transition-all duration-300 overflow-y-auto overflow-x-hidden max-md:-translate-x-full max-md:top-[var(--spacing-header-push)] max-md:h-[calc(100vh-var(--spacing-header-push))]">
+    class="group shrink-0 h-screen z-[1000] bg-bg-menu-vert flex flex-col transition-all duration-300 overflow-y-auto overflow-x-hidden max-md:fixed max-md:top-[90px] max-md:h-[calc(100vh-90px)] max-md:-translate-x-full"
+    style="width: var(--width-sidebar);">
     <div class="w-full text-left p-5 flex flex-col h-full">
 
         <div class="h-[140px] relative shrink-0">
@@ -152,8 +153,10 @@
     </button>
 </aside>
 
+<div id="right-wrapper" class="flex-1 flex flex-col min-w-0 h-screen bg-bg-primary relative">
+
 <header id="search-header"
-    class="fixed h-[90px] md:h-[72px] top-0 left-[var(--width-sidebar)] w-[calc(100%-var(--width-sidebar))] bg-bg-primary z-[900] border-b border-border-divider transition-all duration-300 max-md:left-0 max-md:w-full max-md:z-[1001]">
+            class="shrink-0 w-full h-[90px] md:h-[72px] bg-bg-primary z-[900] border-b border-border-divider flex justify-center items-center">
     <div class="h-full flex flex-col md:flex-row justify-center items-center gap-1.5 md:gap-2.5 px-3 md:px-5 max-w-[700px] mx-auto w-full">
 
         <div class="flex items-center gap-2 md:gap-2.5 w-full">
@@ -199,7 +202,7 @@
 </header>
 
 <main id="content-area" 
-    class="mt-[90px] md:mt-[72px] h-[calc(100vh-90px)] md:h-[calc(100vh-72px)] overflow-y-auto ml-[var(--width-sidebar)] grow pt-6 px-6 pb-6 w-[calc(100%-var(--width-sidebar))] transition-all duration-300 flex flex-col items-center max-md:ml-0 max-md:w-full">
+            class="flex-1 w-full overflow-y-auto pt-6 px-6 pb-6 flex flex-col items-center relative">
     
     <div id="viewList" class="max-w-[700px] mx-auto p-0 grow w-full flex flex-col">
         <div id="emptyStatePlaceholder" class="hidden bg-bg-elevated rounded-lg p-5 text-left mt-5 transition-colors duration-300">
@@ -416,6 +419,7 @@
         </p>
     </footer>
 </main>
+</div>
 
 <div id="confirmationBalloon"
     class="modal max-md:absolute md:fixed top-1/2 max-md:top-32 left-1/2 max-md:left-1/2 md:left-[calc(var(--width-sidebar)+((100%-var(--width-sidebar))/2))] -translate-x-1/2 -translate-y-1/2 max-md:translate-y-0 w-[90%] max-w-[660px] bg-bg-elevated rounded-xl shadow-2xl z-[999] md:max-h-[90vh] flex flex-col opacity-0 scale-90 pointer-events-none transition-all duration-300 overflow-hidden max-md:mb-24">
