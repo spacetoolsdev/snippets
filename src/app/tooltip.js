@@ -13,10 +13,14 @@ export function initTooltips() {
             tooltipHideTimer = null;
         }
 
-        const isMenuMinimized = document.documentElement.style.getPropertyValue('--width-sidebar') === '90px';
+        // Lemos a classe 'is-minimized' que o ui.js adiciona na sidebar
+        const sidebar = document.getElementById('sidebar');
+        const isMenuMinimized = sidebar ? sidebar.classList.contains('is-minimized') : false;
+        
         const isMenuAction = target.closest('aside');
         const isFloatingSidebarBtn = target.id === 'sidebarToggle' || target.id === 'backToSiteBtn';
         
+        // Bloqueia o tooltip apenas se estiver no menu lateral, o menu NÃO estiver minimizado e não for um botão flutuante
         if (isMenuAction && !isMenuMinimized && !isFloatingSidebarBtn) return;
 
         globalTooltip.textContent = target.getAttribute('data-tooltip');
