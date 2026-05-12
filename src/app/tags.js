@@ -28,7 +28,7 @@ export function renderTagsBar() {
     tags.forEach(tag => {
         const tagButton = document.createElement('button');
         tagButton.textContent = `#${tag}`;
-        tagButton.className = `border-0 py-1.5 px-4 rounded-full cursor-pointer text-sm transition-colors duration-300 whitespace-nowrap shrink-0 ${state.activeTags.includes(tag) ? 'bg-accent text-text-dark font-bold' : 'bg-bg-tertiary text-text-primary hover:bg-bg-button-hover'}`;
+        tagButton.className = `border-0 py-1.5 px-4 rounded-full cursor-pointer text-sm active:opacity-70 transition-all duration-300 whitespace-nowrap shrink-0 ${state.activeTags.includes(tag) ? 'bg-accent text-text-dark font-bold' : 'bg-bg-tertiary text-text-primary hover:bg-bg-button-hover'}`;
         
         tagButton.addEventListener('click', (e) => {
             // TRAVA DE SEGURANÇA: Se o usuário estiver arrastando a barra, ignora o clique!
